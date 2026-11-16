@@ -1,0 +1,42 @@
+### FAULT vlan_misconfig  2026-11-15 22:00:52
+PRE  {"ospf_full": 2, "PC5_ip": "10.10.10.11/24", "PC5_ping_ok": 2, "PC6_ip": "10.10.20.11/24", "PC6_ping_ok": 2, "clean": true}
+INJECT start 22:01:14
+[('switchport access vlan 30', '% Access VLAN does not exist. Creating vlan 30')]
+INJECT done  22:01:16; cho 15s
+--- bang chung: SW syslog
+*Nov 15 14:41:51.070: %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/3 (99), with PC2.netai.lab GigabitEthernet0/1 (1).
+*Nov 15 14:41:51.622: %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/3 (99), with PC3.netai.lab GigabitEthernet0/1 (1).
+*Nov 15 14:41:55.711: %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/3 (99), with Switch GigabitEthernet0/2 (1).
+*Nov 15 14:41:56.438: %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/3 (99), with PC5.netai.lab GigabitEthernet0/1 (1).
+*Nov 15 14:41:56.950: %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/3 (99), with PC4.netai.lab GigabitEthernet0/1 (1).
+*Nov 15 14:41:57.311: %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/3 (99), with PC5.netai.lab GigabitEthernet0/1 (1).
+*Nov 15 14:41:59.197: %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/3 (99), with PC.netai.lab GigabitEthernet0/1 (1).
+*Nov 15 14:42:02.577: %SYS-5-CONFIG_I: Configured from console by console
+*Nov 15 14:42:03.251: %GRUB-5-CONFIG_WRITING: GRUB configuration is being updated on disk. Please wait...
+*Nov 15 14:42:03.873: %GRUB-5-CONFIG_WRITTEN: GRUB configuration was written to disk successfully.
+*Nov 15 14:42:08.577: %SYS-6-LOGGINGHOST_STARTSTOP: Logging to host 172.16.3.221 port 514 started - reconnection
+*Nov 15 14:50:24.585: %SYS-5-CONFIG_I: Configured from console by console
+*Nov 15 14:50:24.949: %GRUB-5-CONFIG_WRITING: GRUB configuration is being updated on disk. Please wait...
+*Nov 15 14:50:25.569: %GRUB-5-CONFIG_WRITTEN: GRUB configuration was written to disk successfully.
+*Nov 15 15:01:16.648: %SYS-5-CONFIG_I: Configured from console by console
+--- bang chung: SW show vlan brief
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi1/0, Gi1/1, Gi1/2, Gi1/3
+10   STAFF                            active    
+20   LAB                              active    Gi0/2
+30   VLAN0030                         active    Gi0/1
+99   MGMT                             active    Gi0/3
+1002 fddi-default                     act/unsup 
+1003 token-ring-default               act/unsup 
+1004 fddinet-default                  act/unsup 
+1005 trnet-default                    act/unsup
+--- bang chung: PC5 ping gateway
+10.10.10.1 icmp_seq=1 timeout
+10.10.10.1 icmp_seq=2 timeout
+--- bang chung: PC5 ping Server
+10.10.30.10 icmp_seq=1 timeout
+10.10.30.10 icmp_seq=2 timeout
+ROLLBACK
+[]
+POST {"ospf_full": 2, "PC5_ip": "10.10.10.11/24", "PC5_ping_ok": 2, "PC6_ip": "10.10.20.11/24", "PC6_ping_ok": 2, "clean": true}

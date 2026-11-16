@@ -1,0 +1,93 @@
+### FAULT dhcp_exhaustion  2026-11-15 22:13:19
+PRE  {"ospf_full": 2, "PC5_ip": "10.10.10.12/24", "PC5_ping_ok": 2, "PC6_ip": "10.10.20.11/24", "PC6_ping_ok": 2, "clean": true}
+INJECT start 22:13:41
+[]
+
+DDD
+INJECT done  22:13:58; cho 5s
+--- bang chung: PC5 show ip
+NAME        : PC5[1]
+IP/MASK     : 0.0.0.0/0
+GATEWAY     : 0.0.0.0
+DNS         : 10.10.30.10  
+DHCP SERVER : 10.10.10.1
+DHCP LEASE  : 85951, 86400/43200/75600
+MAC         : 00:50:79:66:68:5d
+LPORT       : 20000
+RHOST:PORT  : 127.0.0.1:30000
+MTU         : 1500
+--- bang chung: R1 dhcp pool
+Pool VLAN10 :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 254
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 0.0.0.0              10.10.10.1       - 10.10.10.254      0
+--- bang chung: R1 dhcp server statistics
+Memory usage         50236
+Address pools        2
+Database agents      0
+Automatic bindings   1
+Manual bindings      0
+Expired bindings     0
+Malformed messages   0
+Secure arp entries   0
+
+Message              Received
+BOOTREQUEST          0
+DHCPDISCOVER         67
+DHCPREQUEST          54
+DHCPDECLINE          0
+DHCPRELEASE          1
+DHCPINFORM           2
+
+Message              Sent
+BOOTREPLY            0
+DHCPOFFER            3
+DHCPACK              15
+DHCPNAK              0
+--- bang chung: R1 dhcp log
+*Nov 12 08:57:00.348: %DHCP-6-ADDRESS_ASSIGN: Interface GigabitEthernet0/0 assigned DHCP address 172.16.3.249, mask 255.255.255.0, hostname R1
+*Nov 15 15:06:29.738: %DHCPD-4-PING_CONFLICT: DHCP address conflict:  server pinged 10.10.10.11.
+ROLLBACK
+[]
+POST {"ospf_full": 2, "PC5_ip": "10.10.10.12/24", "PC5_ping_ok": 2, "PC6_ip": "10.10.20.11/24", "PC6_ping_ok": 2, "clean": true}
+### FAULT mtu_mismatch  2026-11-15 22:15:34
+PRE  {"ospf_full": 2, "PC5_ip": "10.10.10.12/24", "PC5_ping_ok": 2, "PC6_ip": "10.10.20.11/24", "PC6_ping_ok": 2, "clean": true}
+INJECT start 22:15:56
+[]
+[]
+INJECT done  22:16:02; cho 60s
+--- bang chung: R1 OSPF neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           1   FULL/DR         00:00:30    10.0.12.6       GigabitEthernet0/3
+2.2.2.2           1   EXSTART/DR      00:00:37    10.0.12.2       GigabitEthernet0/2
+--- bang chung: R1 OSPF interface Gi0/2
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Gi0/1.20     1     0               10.10.20.1/24      1     DR    0/0
+Gi0/1.10     1     0               10.10.10.1/24      1     DR    0/0
+Gi0/3        1     0               10.0.12.5/30       1     BDR   1/1
+Gi0/2        1     0               10.0.12.1/30       1     BDR   0/1
+--- bang chung: R1 OSPF log
+*Nov 12 08:57:35.554: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Nov 12 08:57:35.591: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/3 from LOADING to FULL, Loading Done
+*Nov 15 14:58:19.833: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from FULL to DOWN, Neighbor Down: Interface down or detached
+*Nov 15 14:58:37.466: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Nov 15 14:58:43.437: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from FULL to DOWN, Neighbor Down: Interface down or detached
+*Nov 15 14:59:01.016: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Nov 15 14:59:06.775: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from FULL to DOWN, Neighbor Down: Interface down or detached
+*Nov 15 14:59:24.432: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+Nov 15 15:15:58.004: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from FULL to DOWN, Neighbor Down: Interface down or detached
+--- bang chung: R2 OSPF log
+*Nov 12 08:57:34.300: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Nov 12 08:57:34.336: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on GigabitEthernet0/3 from LOADING to FULL, Loading Done
+*Nov 15 14:58:37.466: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Nov 15 14:59:01.016: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Nov 15 14:59:24.432: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+ROLLBACK
+[]
+POST {"ospf_full": 2, "PC5_ip": "10.10.10.12/24", "PC5_ping_ok": 2, "PC6_ip": "10.10.20.11/24", "PC6_ping_ok": 2, "clean": true}
+EXIT=0

@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# du lieu thi nghiem tho co the chua log thiet bi: giu lai ben ngoai git, chi dua ket qua tong hop
+data/*/*/raw.json
+# bi mat (khong bao gio dua len git)
+*.key
+*.pem
+.env
+secrets*
+# tai lieu khoa hoc / thong tin ca nhan
+*.docx
+spec.txt
+evidence/screenshots/
+data/logs/
+# du lieu chay thi nghiem: dua len git sau (ket qua tong hop), khong dua ban dang chay
+data/*/
+# script tam/loi thoi
+server/01_netplan.sh
+server/02_services.sh
+server/all_in_one.sh
+show_*.txt

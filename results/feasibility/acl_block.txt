@@ -1,0 +1,21 @@
+### FAULT acl_block  2026-11-15 22:03:27
+PRE  {"ospf_full": 2, "PC5_ip": "10.10.10.11/24", "PC5_ping_ok": 2, "PC6_ip": "10.10.20.11/24", "PC6_ping_ok": 2, "clean": true}
+INJECT start 22:03:49
+[]
+INJECT done  22:03:52; cho 10s
+--- bang chung: PC5 ping Server (bi chan)
+*10.10.10.1 icmp_seq=1 ttl=255 time=1.504 ms (ICMP type:3, code:13, Communication administratively prohibited)
+*10.10.10.1 icmp_seq=2 ttl=255 time=0.972 ms (ICMP type:3, code:13, Communication administratively prohibited)
+*10.10.10.1 icmp_seq=3 ttl=255 time=1.180 ms (ICMP type:3, code:13, Communication administratively prohibited)
+--- bang chung: PC6 ping Server (khong bi)
+84 bytes from 10.10.30.10 icmp_seq=1 ttl=62 time=1.631 ms
+84 bytes from 10.10.30.10 icmp_seq=2 ttl=62 time=1.474 ms
+--- bang chung: R1 access-list counters
+Extended IP access list FAULT-ACL
+    10 deny icmp 10.10.10.0 0.0.0.255 host 10.10.30.10 log (3 matches)
+    20 permit ip any any
+--- bang chung: R1 syslog ACL
+*Nov 15 15:04:03.807: %SEC-6-IPACCESSLOGDP: list FAULT-ACL denied icmp 10.10.10.11 -> 10.10.30.10 (0/0), 1 packet
+ROLLBACK
+[]
+POST {"ospf_full": 2, "PC5_ip": "10.10.10.11/24", "PC5_ping_ok": 2, "PC6_ip": "10.10.20.11/24", "PC6_ping_ok": 2, "clean": true}

@@ -1,0 +1,225 @@
+# Catalog loi cho thi nghiem AIOps (khop muc 2-3 cua docs/RUBRIC_AND_EXPERIMENT_PLAN.md).
+# Moi variant: inject/rollback la danh sach buoc; truth la ground truth chuan hoa.
+# Buoc ho tro: {cfg: DEV, lines: [...]}, {sh: DEV, cmd: "..."}, {pc: PC, cmd: "..."},
+#              {sleep: giay}, {repeat: n, steps: [...]}
+faults:
+  link_failure:
+    - id: lf_r2_gi01
+      truth: {device: R2, interface: GigabitEthernet0/1, link_peer: Server}
+      inject: [{cfg: R2, lines: [interface GigabitEthernet0/1, shutdown]}]
+      rollback: [{cfg: R2, lines: [interface GigabitEthernet0/1, no shutdown]}]
+    - id: lf_r1_gi01
+      truth: {device: R1, interface: GigabitEthernet0/1, link_peer: SW}
+      inject: [{cfg: R1, lines: [interface GigabitEthernet0/1, shutdown]}]
+      rollback: [{cfg: R1, lines: [interface GigabitEthernet0/1, no shutdown]}]
+    - id: lf_sw_gi10
+      truth: {device: SW, interface: GigabitEthernet1/0, link_peer: PC5}
+      inject: [{cfg: SW, lines: [interface GigabitEthernet1/0, shutdown]}]
+      rollback: [{cfg: SW, lines: [interface GigabitEthernet1/0, no shutdown]}]
+
+  ospf_flapping:
+    - id: of_r1_gi02
+      truth: {device: R1, interface: GigabitEthernet0/2, link_peer: R2}
+      inject: &flap_r1_02
+        - repeat: 3
+          steps:
+            - {cfg: R1, lines: [interface GigabitEthernet0/2, shutdown]}
+            - {sleep: 8}
+            - {cfg: R1, lines: [interface GigabitEthernet0/2, no shutdown]}
+            - {sleep: 12}
+      rollback: [{cfg: R1, lines: [interface GigabitEthernet0/2, no shutdown]}]
+    - id: of_r1_gi03
+      truth: {device: R1, interface: GigabitEthernet0/3, link_peer: R2}
+      inject:
+        - repeat: 3
+          steps:
+            - {cfg: R1, lines: [interface GigabitEthernet0/3, shutdown]}
+            - {sleep: 8}
+            - {cfg: R1, lines: [interface GigabitEthernet0/3, no shutdown]}
+            - {sleep: 12}
+      rollback: [{cfg: R1, lines: [interface GigabitEthernet0/3, no shutdown]}]
+    - id: of_r2_gi02
+      truth: {device: R2, interface: GigabitEthernet0/2, link_peer: R1}
+      inject:
+        - repeat: 3
+          steps:
+            - {cfg: R2, lines: [interface GigabitEthernet0/2, shutdown]}
+            - {sleep: 8}
+            - {cfg: R2, lines: [interface GigabitEthernet0/2, no shutdown]}
+            - {sleep: 12}
+      rollback: [{cfg: R2, lines: [interface GigabitEthernet0/2, no shutdown]}]
+    - id: of_r2_gi03
+      truth: {device: R2, interface: GigabitEthernet0/3, link_peer: R1}
+      inject:
+        - repeat: 3
+          steps:
+            - {cfg: R2, lines: [interface GigabitEthernet0/3, shutdown]}
+            - {sleep: 8}
+            - {cfg: R2, lines: [interface GigabitEthernet0/3, no shutdown]}
+            - {sleep: 12}
+      rollback: [{cfg: R2, lines: [interface GigabitEthernet0/3, no shutdown]}]
+
+  vlan_misconfig:
+    - id: vm_sw_gi10_v30
+      truth: {device: SW, interface: GigabitEthernet1/0, link_peer: PC5}
+      inject: [{cfg: SW, lines: [interface GigabitEthernet1/0, switchport access vlan 30]}]
+      rollback:
+        - {cfg: SW, lines: [interface GigabitEthernet1/0, switchport access vlan 10, exit, no vlan 30]}
+        - {sleep: 5}
+        - {pc: PC5, cmd: ip dhcp}
+    - id: vm_sw_gi02_v30
+      truth: {device: SW, interface: GigabitEthernet0/2, link_peer: PC6}
+      inject: [{cfg: SW, lines: [interface GigabitEthernet0/2, switchport access vlan 30]}]
+      rollback:
+        - {cfg: SW, lines: [interface GigabitEthernet0/2, switchport access vlan 20, exit, no vlan 30]}
+        - {sleep: 5}
+        - {pc: PC6, cmd: ip dhcp}
+    - id: vm_sw_trunk_no10
+      truth: {device: SW, interface: GigabitEthernet0/0, link_peer: R1}
+      inject: [{cfg: SW, lines: [interface GigabitEthernet0/0, switchport trunk allowed vlan remove 10]}]
+      rollback: [{cfg: SW, lines: [interface GigabitEthernet0/0, switchport trunk allowed vlan add 10]}]
+
+  acl_block:
+    - id: acl_v10_icmp
+      truth: {device: R1, interface: GigabitEthernet0/1.10, link_peer: null}
+      inject: &acl_inj
+        - cfg: R1
+          lines:
+            - ip access-list extended FAULT-ACL
+            - deny icmp 10.10.10.0 0.0.0.255 host 10.10.30.10 log
+            - permit ip any any
+            - exit
+            - interface GigabitEthernet0/1.10
+            - ip access-group FAULT-ACL in
+      rollback:
+        - cfg: R1
+          lines: [interface GigabitEthernet0/1.10, no ip access-group FAULT-ACL in, exit, no ip access-list extended FAULT-ACL]
+    - id: acl_v20_icmp
+      truth: {device: R1, interface: GigabitEthernet0/1.20, link_peer: null}
+      inject:
+        - cfg: R1
+          lines:
+            - ip access-list extended FAULT-ACL
+            - deny icmp 10.10.20.0 0.0.0.255 host 10.10.30.10 log
+            - permit ip any any
+            - exit
+            - interface GigabitEthernet0/1.20
+            - ip access-group FAULT-ACL in
+      rollback:
+        - cfg: R1
+          lines: [interface GigabitEthernet0/1.20, no ip access-group FAULT-ACL in, exit, no ip access-list extended FAULT-ACL]
+    - id: acl_v10_dns
+      truth: {device: R1, interface: GigabitEthernet0/1.10, link_peer: null}
+      inject:
+        - cfg: R1
+          lines:
+            - ip access-list extended FAULT-ACL
+            - deny udp 10.10.10.0 0.0.0.255 host 10.10.30.10 eq 53 log
+            - permit ip any any
+            - exit
+            - interface GigabitEthernet0/1.10
+            - ip access-group FAULT-ACL in
+      rollback:
+        - cfg: R1
+          lines: [interface GigabitEthernet0/1.10, no ip access-group FAULT-ACL in, exit, no ip access-list extended FAULT-ACL]
+
+  dhcp_exhaustion:
+    - id: de_v10
+      truth: {device: R1, interface: GigabitEthernet0/1.10, link_peer: null}
+      inject:
+        - {cfg: R1, lines: [ip dhcp excluded-address 10.10.10.11 10.10.10.254]}
+        - {sh: R1, cmd: clear ip dhcp binding *}
+        - {pc: PC5, cmd: ip dhcp -x}
+        - {pc: PC5, cmd: ip dhcp}
+      rollback:
+        - {cfg: R1, lines: [no ip dhcp excluded-address 10.10.10.11 10.10.10.254]}
+        - {pc: PC5, cmd: ip dhcp}
+    - id: de_v20
+      truth: {device: R1, interface: GigabitEthernet0/1.20, link_peer: null}
+      inject:
+        - {cfg: R1, lines: [ip dhcp excluded-address 10.10.20.11 10.10.20.254]}
+        - {sh: R1, cmd: clear ip dhcp binding *}
+        - {pc: PC6, cmd: ip dhcp -x}
+        - {pc: PC6, cmd: ip dhcp}
+      rollback:
+        - {cfg: R1, lines: [no ip dhcp excluded-address 10.10.20.11 10.10.20.254]}
+        - {pc: PC6, cmd: ip dhcp}
+
+  mtu_mismatch:
+    - id: mm_r1_gi02
+      truth: {device: R1, interface: GigabitEthernet0/2, link_peer: R2}
+      inject:
+        - {cfg: R1, lines: [interface GigabitEthernet0/2, ip mtu 1400, shutdown]}
+        - {sleep: 3}
+        - {cfg: R1, lines: [interface GigabitEthernet0/2, no shutdown]}
+      rollback:
+        - {cfg: R1, lines: [interface GigabitEthernet0/2, no ip mtu, shutdown]}
+        - {sleep: 3}
+        - {cfg: R1, lines: [interface GigabitEthernet0/2, no shutdown]}
+    - id: mm_r1_gi03
+      truth: {device: R1, interface: GigabitEthernet0/3, link_peer: R2}
+      inject:
+        - {cfg: R1, lines: [interface GigabitEthernet0/3, ip mtu 1400, shutdown]}
+        - {sleep: 3}
+        - {cfg: R1, lines: [interface GigabitEthernet0/3, no shutdown]}
+      rollback:
+        - {cfg: R1, lines: [interface GigabitEthernet0/3, no ip mtu, shutdown]}
+        - {sleep: 3}
+        - {cfg: R1, lines: [interface GigabitEthernet0/3, no shutdown]}
+    - id: mm_r2_gi02
+      truth: {device: R2, interface: GigabitEthernet0/2, link_peer: R1}
+      inject:
+        - {cfg: R2, lines: [interface GigabitEthernet0/2, ip mtu 1400, shutdown]}
+        - {sleep: 3}
+        - {cfg: R2, lines: [interface GigabitEthernet0/2, no shutdown]}
+      rollback:
+        - {cfg: R2, lines: [interface GigabitEthernet0/2, no ip mtu, shutdown]}
+        - {sleep: 3}
+        - {cfg: R2, lines: [interface GigabitEthernet0/2, no shutdown]}
+    - id: mm_r2_gi03
+      truth: {device: R2, interface: GigabitEthernet0/3, link_peer: R1}
+      inject:
+        - {cfg: R2, lines: [interface GigabitEthernet0/3, ip mtu 1400, shutdown]}
+        - {sleep: 3}
+        - {cfg: R2, lines: [interface GigabitEthernet0/3, no shutdown]}
+      rollback:
+        - {cfg: R2, lines: [interface GigabitEthernet0/3, no ip mtu, shutdown]}
+        - {sleep: 3}
+        - {cfg: R2, lines: [interface GigabitEthernet0/3, no shutdown]}
+
+# ---- Kich ban mo rong (E1 su kien lanh tinh, E2 hai loi cung luc). Chi chay nhu tap rieng, khong thuoc chi tieu chinh.
+# Rule engine KHONG duoc chinh theo cac kich ban nay (hold-out) de do do "gion" cua luat.
+extensions:
+  benign:
+    - id: bn_sw_unused_port_down
+      truth: {device: SW, interface: GigabitEthernet1/1, link_peer: null}
+      inject: [{cfg: SW, lines: [interface GigabitEthernet1/1, shutdown]}]
+      rollback: [{cfg: SW, lines: [interface GigabitEthernet1/1, no shutdown]}]
+    - id: bn_permit_acl_log
+      truth: {device: R1, interface: GigabitEthernet0/1.20, link_peer: null}
+      inject:
+        - cfg: R1
+          lines: [ip access-list extended AUDIT-ACL, permit ip any any log, exit, interface GigabitEthernet0/1.20, ip access-group AUDIT-ACL in]
+      rollback:
+        - cfg: R1
+          lines: [interface GigabitEthernet0/1.20, no ip access-group AUDIT-ACL in, exit, no ip access-list extended AUDIT-ACL]
+    - id: bn_dhcp_lease_refresh
+      truth: {device: R1, interface: null, link_peer: null}
+      inject:
+        - {sh: R1, cmd: clear ip dhcp binding *}
+        - {pc: PC6, cmd: ip dhcp -x}
+        - {pc: PC6, cmd: ip dhcp}
+      rollback: [{pc: PC6, cmd: ip dhcp}]
+    - id: bn_ospf_cost_change
+      truth: {device: R1, interface: GigabitEthernet0/2, link_peer: R2}
+      inject: [{cfg: R1, lines: [interface GigabitEthernet0/2, ip ospf cost 5]}]
+      rollback: [{cfg: R1, lines: [interface GigabitEthernet0/2, no ip ospf cost]}]
+  dual:
+    - id: du_acl_v10_mtu_r2g3
+      compose: [acl_v10_icmp, mm_r2_gi03]
+    - id: du_lf_r2_vlan_gi02
+      compose: [lf_r2_gi01, vm_sw_gi02_v30]
+    - id: du_vlan_gi10_flap_r1g2
+      compose: [vm_sw_gi10_v30, of_r1_gi02]
+    - id: du_dhcp_v20_lf_sw_gi10
+      compose: [de_v20, lf_sw_gi10]

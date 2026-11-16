@@ -1,0 +1,21 @@
+### FAULT ospf_flapping  2026-11-15 21:57:56
+PRE  {"ospf_full": 2, "PC5_ip": "10.10.10.11/24", "PC5_ping_ok": 2, "PC6_ip": "10.10.20.11/24", "PC6_ping_ok": 2, "clean": true}
+INJECT start 21:58:18
+3 chu ky shut/no shut tren R1 Gi0/2
+INJECT done  21:59:28; cho 10s
+--- bang chung: R1 OSPF log
+*Nov 12 08:57:35.554: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Nov 12 08:57:35.591: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/3 from LOADING to FULL, Loading Done
+*Nov 15 14:58:19.833: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from FULL to DOWN, Neighbor Down: Interface down or detached
+*Nov 15 14:58:37.466: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Nov 15 14:58:43.437: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from FULL to DOWN, Neighbor Down: Interface down or detached
+*Nov 15 14:59:01.016: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Nov 15 14:59:06.775: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from FULL to DOWN, Neighbor Down: Interface down or detached
+*Nov 15 14:59:24.432: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+--- bang chung: R1 neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           1   FULL/DR         00:00:39    10.0.12.6       GigabitEthernet0/3
+2.2.2.2           1   FULL/DR         00:00:39    10.0.12.2       GigabitEthernet0/2
+ROLLBACK
+[]
+POST {"ospf_full": 2, "PC5_ip": "10.10.10.11/24", "PC5_ping_ok": 2, "PC6_ip": "10.10.20.11/24", "PC6_ping_ok": 2, "clean": true}

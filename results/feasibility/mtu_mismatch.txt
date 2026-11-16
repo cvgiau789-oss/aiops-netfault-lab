@@ -1,0 +1,35 @@
+### FAULT mtu_mismatch  2026-11-15 22:15:34
+PRE  {"ospf_full": 2, "PC5_ip": "10.10.10.12/24", "PC5_ping_ok": 2, "PC6_ip": "10.10.20.11/24", "PC6_ping_ok": 2, "clean": true}
+INJECT start 22:15:56
+[]
+[]
+INJECT done  22:16:02; cho 60s
+--- bang chung: R1 OSPF neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           1   FULL/DR         00:00:30    10.0.12.6       GigabitEthernet0/3
+2.2.2.2           1   EXSTART/DR      00:00:37    10.0.12.2       GigabitEthernet0/2
+--- bang chung: R1 OSPF interface Gi0/2
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Gi0/1.20     1     0               10.10.20.1/24      1     DR    0/0
+Gi0/1.10     1     0               10.10.10.1/24      1     DR    0/0
+Gi0/3        1     0               10.0.12.5/30       1     BDR   1/1
+Gi0/2        1     0               10.0.12.1/30       1     BDR   0/1
+--- bang chung: R1 OSPF log
+*Nov 12 08:57:35.554: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Nov 12 08:57:35.591: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/3 from LOADING to FULL, Loading Done
+*Nov 15 14:58:19.833: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from FULL to DOWN, Neighbor Down: Interface down or detached
+*Nov 15 14:58:37.466: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Nov 15 14:58:43.437: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from FULL to DOWN, Neighbor Down: Interface down or detached
+*Nov 15 14:59:01.016: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Nov 15 14:59:06.775: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from FULL to DOWN, Neighbor Down: Interface down or detached
+*Nov 15 14:59:24.432: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+Nov 15 15:15:58.004: %OSPF-5-ADJCHG: Process 1, Nbr 2.2.2.2 on GigabitEthernet0/2 from FULL to DOWN, Neighbor Down: Interface down or detached
+--- bang chung: R2 OSPF log
+*Nov 12 08:57:34.300: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Nov 12 08:57:34.336: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on GigabitEthernet0/3 from LOADING to FULL, Loading Done
+*Nov 15 14:58:37.466: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Nov 15 14:59:01.016: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+*Nov 15 14:59:24.432: %OSPF-5-ADJCHG: Process 1, Nbr 1.1.1.1 on GigabitEthernet0/2 from LOADING to FULL, Loading Done
+ROLLBACK
+[]
+POST {"ospf_full": 2, "PC5_ip": "10.10.10.12/24", "PC5_ping_ok": 2, "PC6_ip": "10.10.20.11/24", "PC6_ping_ok": 2, "clean": true}

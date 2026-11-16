@@ -1,0 +1,35 @@
+### FAULT duplex_mismatch  2026-11-15 22:07:46
+PRE  {"ospf_full": 2, "PC5_ip": "10.10.10.12/24", "PC5_ping_ok": 2, "PC6_ip": "10.10.20.11/24", "PC6_ping_ok": 2, "clean": true}
+INJECT start 22:08:08
+[]
+INJECT done  22:08:11; cho 15s
+--- bang chung: R1 Gi0/2 duplex/loi
+Half Duplex, Auto Speed, link type is auto, media type is RJ45
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 output errors, 0 collisions, 5 interface resets
+--- bang chung: R1 running-config Gi0/2
+Building configuration...
+
+Current configuration : 116 bytes
+!
+interface GigabitEthernet0/2
+ ip address 10.0.12.1 255.255.255.252
+ duplex half
+ speed auto
+ media-type rj45
+end
+--- bang chung: R1 syslog
+*Nov 12 08:56:51.506: %LINK-3-UPDOWN: Interface GigabitEthernet0/0, changed state to up
+*Nov 12 08:56:51.507: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up
+*Nov 12 08:56:51.507: %LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to up
+*Nov 12 08:56:51.507: %LINK-3-UPDOWN: Interface GigabitEthernet0/3, changed state to up
+*Nov 12 08:56:55.310: %PNP-6-PNP_CDP_UPDATE: Device UDI [PID:IOSv,VID:1.0,SN:9551CTO0H91APCOB9JGS1] identified for CDP
+*Nov 15 14:58:21.808: %LINK-5-CHANGED: Interface GigabitEthernet0/2, changed state to administratively down
+*Nov 15 14:58:31.665: %LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to up
+*Nov 15 14:58:45.412: %LINK-5-CHANGED: Interface GigabitEthernet0/2, changed state to administratively down
+*Nov 15 14:58:55.043: %LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to up
+*Nov 15 14:59:08.751: %LINK-5-CHANGED: Interface GigabitEthernet0/2, changed state to administratively down
+*Nov 15 14:59:18.447: %LINK-3-UPDOWN: Interface GigabitEthernet0/2, changed state to up
+ROLLBACK
+[]
+POST {"ospf_full": 2, "PC5_ip": "10.10.10.12/24", "PC5_ping_ok": 2, "PC6_ip": "10.10.20.11/24", "PC6_ping_ok": 2, "clean": true}
