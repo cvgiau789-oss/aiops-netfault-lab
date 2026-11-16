@@ -41,7 +41,7 @@ Hand-written rules map evidence patterns to root causes using knowledge of the i
 ### 4.2 LLM engine
 The LLM receives the evidence rendered as delimited data blocks and must return a JSON object matching a schema (root cause enum, device, interface, confidence, evidence references, fix steps from a fixed action list). Temperature is 0. Text inside evidence is treated as untrusted data and the system prompt forbids following it. The engine only reads evidence; it never executes commands on devices.
 ### 4.3 Evidence ablation
-Level A: logs only. Level B: logs and SNMP. Level C: logs, SNMP and show output.
+Level A: logs only. Level C: logs, show output, and active ping probes. A third level with SNMP (logs and SNMP) was implemented and tested on the server, but its data could not be brought back to the control host through the campus firewall, so SNMP evidence is not part of the experiments (see limitations).
 
 ## 5. Experimental design and evaluation protocol
 Summarised from the pre-registered rubric (`docs/RUBRIC_AND_EXPERIMENT_PLAN.md`): 18 development runs and 60 test runs (10 per fault), randomised schedule fixed by seed; metrics (root-cause accuracy, strict and lenient localization, time to diagnosis, fix validity, consistency, cost and latency, confusion matrix, failure taxonomy); Wilson 95% confidence intervals; exact McNemar test for paired comparison; Holm correction for secondary comparisons; one primary endpoint (LLM versus rule-based root-cause accuracy at evidence level C).

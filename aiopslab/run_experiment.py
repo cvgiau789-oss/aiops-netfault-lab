@@ -91,11 +91,24 @@ def main(argv):
     elif mode == "all":
         split = argv[1]
         rows = schedule.read(os.path.join(DATA, f"schedule_{split}.csv"))
+        fails = 0
         for r in rows:
             p = os.path.join(DATA, split, r["run_id"], "run.json")
             if os.path.exists(p) and load(p).get("status") == "valid":
                 continue
-            run_one(split, r["run_id"], r["variant"], int(r["rep"]))
+            try:
+                run = run_one(split, r["run_id"], r["variant"], int(r["rep"]))
+                fails = 0 if run and run.get("status") == "valid" else fails + 1
+            except Exception as e:                  # loi ha tang (mang, console treo): ghi lai, thu o ke tiep
+                fails += 1
+                print(f"[{r['run_id']}] LOI HA TANG: {type(e).__name__}: {str(e)[:150]}", flush=True)
+                os.makedirs(os.path.join(DATA, split, r["run_id"]), exist_ok=True)
+                dump(os.path.join(DATA, split, r["run_id"], "run.json"),
+                     {"run_id": r["run_id"], "split": split, "variant": r["variant"], "status": "invalid_infra_error",
+                      "error": f"{type(e).__name__}: {str(e)[:200]}", "t_end": iso(utcnow())})
+            if fails >= 3:                          # 3 o lien tiep hong: dung de khong pha lab
+                print("3 o lien tiep khong hop le: DUNG de kiem tra lab", flush=True)
+                break
     return 0
 
 

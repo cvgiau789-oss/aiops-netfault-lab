@@ -159,3 +159,9 @@ Mục đích: so sánh hai engine ở nơi luật cứng dễ sai. Chạy như m
 
 ## Phụ lục: sai lệch về nhà cung cấp LLM (2026-11-16)
 Proposal liệt kê "OpenAI hoặc Google Gemini" cho engine LLM. Nhóm dùng **Anthropic Claude** (người dùng quyết định). Lý do thực tế: khóa API sẵn có. Điều này không làm đổi thiết kế (đầu ra JSON theo schema, temperature 0). Cần báo GVHD. Model cụ thể (tên và ngày) sẽ được ghi vào cấu hình trước khi đóng băng `engines-frozen`. Rủi ro cần nêu trong báo cáo: engine và phần soạn prompt/rule có chung họ model nên có thể thiên lệch giống nhau; giảm bằng cách rule engine và prompt được viết tách và đóng băng trước tập test.
+
+## Phụ lục: sai lệch về temperature (2026-11-16)
+Model `claude-sonnet-5-5` từ chối tham số `temperature` (API trả lỗi `temperature is deprecated for this model`), nên không thể đặt temperature 0 như kế hoạch. Engine dùng mặc định của model; tính ổn định **không được giả định mà được đo** bằng thí nghiệm nhất quán (18 lần chạy x 5 lặp trên cùng bằng chứng). Báo cáo phải nêu rõ sai lệch này và hệ quả (kết quả có thể dao động giữa các lần gọi).
+
+## Phụ lục: bỏ mức bằng chứng SNMP (2026-11-16)
+Bộ thăm dò SNMP đã hiện thực và chạy thử thành công trên Server (172 mẫu, hỏi được R1, R2, SW), nhưng **không thể đưa dữ liệu về máy điều khiển**: Mac không route tới mạng lab, tường lửa của trường chỉ cho vào các cổng 30xxx và 8443 (cổng console Telnet phụ của Server bị chặn, đã kiểm tra các cổng 40092 và 39092; ánh xạ sang cổng 30950 không có tiến trình lắng nghe), và đẩy dữ liệu qua GitHub đòi gõ token dài trên console VNC không dán được. Vì vậy **thí nghiệm chính dùng hai mức**: **A = chỉ log** và **C = log + `show` + probe ping** (không có SNMP). Mức B không được chạy. Đây là sai lệch so với đề xuất (log + SNMP + show) và phải nêu rõ trong báo cáo cùng lý do. Mã thăm dò SNMP (`server/snmp_poll.py`, `aiopslab/evidence_snmp.py`) được giữ trong repo như phần đã hiện thực nhưng không dùng trong kết quả.

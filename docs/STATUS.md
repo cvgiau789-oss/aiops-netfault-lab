@@ -31,3 +31,18 @@
 - **2026-11-16 (sau):** PC5 gốc bị hỏng đường truyền ảo (không gửi được khung ra; đã thử restart nhiều lần và reload SW). Đã thay bằng node VPCS mới, console **30164**, cắm vào **SW Gi1/0** (access VLAN 10). Đã cập nhật lab.py, catalog (lf_sw_gi10, vm_sw_gi10_v30), rule (Gi1/0 -> VLAN 10), lịch dev/test (sinh lại cùng seed), cấu hình gốc SW, rubric (phụ lục sai lệch). Dữ liệu dev cũ cất ở data/pilot_old_pc5_port/.
 
 - **QUYẾT ĐỊNH CỐ ĐỊNH (người dùng xác nhận 2026-11-16):** PC5 dùng node VPCS mới, console 30164, cổng SW Gi1/0 (VLAN 10). Mọi thay đổi liên quan (catalog, rule, lịch, golden config, rubric) là chính thức, không hoàn tác. Cổng SW Gi0/1 không còn dùng cho thí nghiệm.
+
+## Cuối phiên 2026-11-16 (người dùng về nhà)
+- Tập dev: D-001..D-014 hợp lệ (xem data/dev/*/run.json); D-015 (mm_r2_gi02) bị dừng giữa chừng bằng SIGINT, đã rollback sạch, cần chạy lại; D-016..D-018 chưa chạy. Tiếp: `.venv/bin/python -m aiopslab.run_experiment all dev` (tự bỏ qua ô hợp lệ).
+- Repo GitHub riêng tư `cvgiau789-oss/aiops-netfault-lab` đã push (commit 811651c). Token Mac đã tạo; token Server (`aiops-lab-server-rw`) đã tạo nhưng **chưa dùng**.
+- Server: đã cài git, snmp, python3 (bỏ qua khởi động lại dịch vụ). **Chưa** `git clone` repo về /opt/aiops (cần nhập token blind trên console), chưa chạy snmp_poll.py.
+- Việc cần làm tiếp: (1) clone repo trên Server; (2) chạy snmp_poll.py với AIOPS_SNMP_COMMUNITY; (3) hoàn tất dev; (4) chạy rule engine trên dev; (5) khóa API Anthropic + chọn model; (6) đóng băng rules/prompt, chạy test.
+- Lab đã tắt an toàn: Server `shutdown -h now`, Stop nodes, Close lab (xem hướng dẫn trong chat).
+
+## 2026-11-16 (tối): LLM engine chạy được, kết quả dev
+- Khóa API Anthropic đã cấu hình (~/.aiops_env, ngoài dự án), model `claude-sonnet-5-5`. API từ chối `temperature` và ép `tool_choice` -> dùng JSON thuần + xác thực schema; ghi sai lệch vào rubric.
+- Tập dev 18/18 hợp lệ. Sau khi chỉnh rule (flapping: đếm adjacency dựng lại) và prompt (mô tả thiết kế mạng, quy tắc chọn interface, summary ngắn): mức C cả hai engine 18/18 nhóm lỗi; mức A chỉ khoảng 22-28%. Dev là tập dùng để chỉnh nên các số này KHÔNG dùng báo cáo.
+- Cảnh báo phương pháp: chỉ tiêu chính (rc accuracy mức C) có nguy cơ bão hòa (cả hai ~100%) -> McNemar ít thông tin. Giá trị phân biệt nằm ở: ablation A/B/C, localization strict, thời gian/chi phí, độ nhất quán, kịch bản mở rộng E1/E2 (no_fault, hai lỗi) và thử chống chèn chỉ thị. Đã quyết định đưa E1/E2 và thử adversarial vào kế hoạch chính (không còn là tùy chọn cuối).
+- Chi phí đo thật (mức C): trung vị ~7.300 token vào, ~500 token ra, ~5 giây/lần. Ước lượng cả đợt: ~1,3 triệu token vào (60 test x A,B,C + 90 lần nhất quán mức C).
+- Dữ liệu dev cũ (prompt/rule/schema trước khi chỉnh) giữ dưới tên `old_*` trong data/dev/D-*/.
+- Chưa đóng băng. Đóng băng dự kiến 17/11: tag git `engines-frozen`, commit lịch test.

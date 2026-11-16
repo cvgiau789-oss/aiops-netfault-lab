@@ -165,10 +165,12 @@ def diagnose(ev):
     # ---- OSPF flapping (log: nhieu lan adjacency DOWN tren cung interface) ----
     downs = defaultdict(list)
     for l in logs:
-        m = re.search(r"%OSPF-5-ADJCHG: Process \d+, Nbr (\S+) on (\S+) from \w+ to DOWN", l["text"])
+        # adjacency roi xuong HOAC duoc dung lai nhieu lan tren cung interface = khong on dinh
+        # (thiet bi ao khong bao ngat vat ly sang dau kia nen dau kia co the chi thay "to FULL" lap lai)
+        m = re.search(r"%OSPF-5-ADJCHG: Process \d+, Nbr (\S+) on (\S+) from \w+ to (DOWN|FULL)", l["text"])
         if m:
-            downs[(l["device"], m.group(2))].append(l)
-    flap = [(k, v) for k, v in downs.items() if len(v) >= 2]
+            downs[(l["device"], m.group(2), m.group(3))].append(l)
+    flap = [((k[0], k[1]), v) for k, v in downs.items() if len(v) >= 2]
     if flap:
         (d, i), v = max(flap, key=lambda kv: len(kv[1]))
         return _result("ospf_flapping", d, i, "high", [x["id"] for x in v],

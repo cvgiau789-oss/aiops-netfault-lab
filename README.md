@@ -6,7 +6,7 @@ Khung phần mềm cho thí nghiệm chẩn đoán lỗi mạng có kiểm soát
 - **Testbed (PNETLab, lab AIOps_Fault_Lab):** R1, R2 (IOSv), SW (IOSvL2), Server Ubuntu (nginx, dnsmasq, chrony, rsyslog), PC5 (SW Gi1/0, console 30164), PC6 (VPCS).
 - **Điều khiển và thu bằng chứng từ Mac** qua telnet tới cổng console của PNETLab (`lab.py`, `push.py`): chạy lệnh cấu hình (injector) và lệnh `show` chỉ đọc (collector). Mac không route được tới mạng lab, nên không dùng SSH trực tiếp.
 - **Server** nhận syslog (rsyslog UDP/514 -> `/var/log/netlab.log`) và sẽ chạy bộ thăm dò SNMP.
-- **Mức bằng chứng:** A = log, B = log + SNMP, C = log + SNMP + show (+ probe ping).
+- **Mức bằng chứng dùng trong thí nghiệm:** A = log, C = log + show + probe ping. SNMP (mức B) đã hiện thực nhưng không đưa dữ liệu về được (xem rubric, phụ lục), nên không dùng.
 
 ## Cấu trúc
 | Đường dẫn | Vai trò |
