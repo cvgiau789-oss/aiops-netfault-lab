@@ -59,5 +59,130 @@
       "SW"
     ],
     "valid": false
+  },
+  {
+    "run_id": "T-034",
+    "fault": "vlan_misconfig",
+    "variant": "vm_sw_trunk_no10",
+    "steps": [
+      {
+        "action": "restore_trunk_vlan",
+        "device": "SW",
+        "interface": "GigabitEthernet0/0",
+        "params": {
+          "vlan": 10
+        }
+      }
+    ],
+    "t": "2026-11-17T10:16:29.741Z",
+    "cfg_errors": [],
+    "clean": true,
+    "state": {
+      "ospf_full": 2,
+      "PC5_ip": "10.10.10.11/24",
+      "PC5_ping_ok": 2,
+      "PC6_ip": "10.10.20.11/24",
+      "PC6_ping_ok": 2,
+      "PC6_dns_ok": 1,
+      "clean": true,
+      "t": "2026-11-17T10:18:06.588Z"
+    },
+    "config_unchanged": true,
+    "changed_devices": [],
+    "valid": true
+  },
+  {
+    "run_id": "T-024",
+    "fault": "acl_block",
+    "variant": "acl_v20_icmp",
+    "steps": [
+      {
+        "action": "remove_acl",
+        "device": "R1",
+        "interface": "GigabitEthernet0/1.20",
+        "params": {
+          "acl": "FAULT-ACL",
+          "direction": "in"
+        }
+      }
+    ],
+    "t": "2026-11-17T10:19:09.606Z",
+    "cfg_errors": [],
+    "clean": true,
+    "state": {
+      "ospf_full": 2,
+      "PC5_ip": "10.10.10.11/24",
+      "PC5_ping_ok": 2,
+      "PC6_ip": "10.10.20.11/24",
+      "PC6_ping_ok": 2,
+      "PC6_dns_ok": 1,
+      "clean": true,
+      "t": "2026-11-17T10:20:47.266Z"
+    },
+    "config_unchanged": true,
+    "changed_devices": [],
+    "valid": true
+  },
+  {
+    "run_id": "T-013",
+    "fault": "dhcp_exhaustion",
+    "variant": "de_v10",
+    "steps": [
+      {
+        "action": "remove_dhcp_exclusion",
+        "device": "R1",
+        "interface": "GigabitEthernet0/1.10",
+        "params": {
+          "range": "10.10.10.11 10.10.10.254"
+        }
+      }
+    ],
+    "t": "2026-11-17T10:21:50.853Z",
+    "cfg_errors": [],
+    "clean": false,
+    "state": {
+      "ospf_full": 2,
+      "PC5_ip": "0.0.0.0/0",
+      "PC5_ping_ok": 0,
+      "PC6_ip": "10.10.20.11/24",
+      "PC6_ping_ok": 2,
+      "PC6_dns_ok": 1,
+      "clean": false,
+      "t": "2026-11-17T10:23:44.526Z"
+    },
+    "config_unchanged": true,
+    "changed_devices": [],
+    "valid": false
+  },
+  {
+    "run_id": "T-028",
+    "fault": "mtu_mismatch",
+    "variant": "mm_r2_gi02",
+    "steps": [
+      {
+        "action": "restore_mtu",
+        "device": "R2",
+        "interface": "GigabitEthernet0/2",
+        "params": {
+          "mtu": 1500
+        }
+      }
+    ],
+    "t": "2026-11-17T10:25:00.919Z",
+    "cfg_errors": [],
+    "clean": true,
+    "state": {
+      "ospf_full": 2,
+      "PC5_ip": "10.10.10.11/24",
+      "PC5_ping_ok": 2,
+      "PC6_ip": "10.10.20.11/24",
+      "PC6_ping_ok": 2,
+      "PC6_dns_ok": 1,
+      "clean": true,
+      "t": "2026-11-17T10:27:04.268Z"
+    },
+    "config_unchanged": true,
+    "changed_devices": [],
+    "valid": true
   }
 ]

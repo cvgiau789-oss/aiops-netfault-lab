@@ -99,6 +99,7 @@ def fix_validity():
 def main():
     res = {"test": split_stats("test"), "dev": split_stats("dev"), "ext": split_stats("ext"), "ext_groups": ext_by_group(),
            "llm_cost": llm_cost("test"), "consistency": consistency(), "adversarial": adversarial(), "fix_validity": fix_validity(),
+           "ext_llm_invalid": sum(1 for p in glob.glob(os.path.join(ROOT, "data/ext/*/diag_llm_*.json")) if load(p)["diagnosis"] is None),
            "n_variants": sum(len(v) for v in __import__("yaml").safe_load(open(os.path.join(ROOT, "aiopslab/catalog.yaml")))["faults"].values())}
     json.dump(res, open(os.path.join(OUT, "results.json"), "w"), indent=1, ensure_ascii=False)
     print({k: (v if k in ("consistency",) else ("ok" if v else None)) for k, v in res.items()})

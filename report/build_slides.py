@@ -84,14 +84,9 @@ tb(s, 0.6, 4.0, 12, 0.5, "Research questions", size=22, bold=True, color=BLUE)
 bullets(s, 0.6, 4.55, 12.2, 2.5, ["RQ1|  LLM vs. hand-written rules: which finds the root cause more accurately on identical evidence?", "RQ2|  How much does each evidence source (logs, show output, probes) contribute?", "RQ3|  Time, cost, consistency, and robustness to hostile text in the evidence."], size=20)
 
 # 3 testbed
-s = slide("Testbed: multi-VLAN campus on PNETLab", "Testbed gom 2 router IOSv, 1 switch IOSvL2, 1 server Ubuntu va 2 may khach. R1 la router giua cac VLAN va DHCP; R1 va R2 noi bang hai duong song song chay OSPF. Server chay web, DNS, NTP va syslog. Cac thiet bi dong bo gio qua NTP de ghep bang chung theo thoi gian.")
-box(s, 5.3, 1.5, 1.6, 0.8, "R1", NAVY); box(s, 9.6, 1.5, 1.6, 0.8, "R2", NAVY); box(s, 12.0, 1.5, 1.2, 0.8, "Server", GREEN, size=14)
-box(s, 5.3, 3.6, 1.6, 0.8, "SW", NAVY); box(s, 3.4, 5.5, 1.3, 0.7, "PC5", GREY); box(s, 7.0, 5.5, 1.3, 0.7, "PC6", GREY)
-line(s, 6.9, 1.75, 9.6, 1.65); line(s, 6.9, 2.05, 9.6, 2.15); line(s, 11.2, 1.9, 12.0, 1.9)
-line(s, 6.1, 2.3, 6.1, 3.6); line(s, 5.5, 4.4, 4.2, 5.5); line(s, 6.7, 4.4, 7.6, 5.5)
-tb(s, 7.4, 1.25, 2.2, 0.35, "2 parallel links, OSPF", size=12, color=GREY); tb(s, 6.2, 2.8, 1.6, 0.4, "trunk 10,20", size=12, color=GREY)
-tb(s, 2.6, 6.3, 2.8, 0.4, "VLAN 10 (STAFF)", size=13, color=GREY); tb(s, 6.4, 6.3, 2.8, 0.4, "VLAN 20 (LAB)", size=13, color=GREY); tb(s, 10.6, 2.0, 2.4, 0.4, "VLAN 30", size=13, color=GREY)
-bullets(s, 0.5, 1.4, 4.6, 3.0, ["OSPF area 0, inter-VLAN routing, DHCP on R1", "Server: nginx, dnsmasq, chrony, rsyslog", "SSH v2 only, restricted SNMP, NTP everywhere"], size=16)
+s = slide("Test network (screenshot from PNETLab)", "Day la anh chup that cua lab tren PNETLab. Hai router R1 va R2 noi bang hai day, switch SW noi hai may PC o hai VLAN, server chay web, DNS, NTP va ghi log. Cac thiet bi dong bo gio qua NTP de ghep bang chung theo thoi gian.")
+pic(s, "pnetlab_topology.png", 0.5, 1.25, 12.3)
+bullets(s, 0.6, 5.2, 12.2, 2.0, ["VLAN 10: PC5 (SW Gi1/0).  VLAN 20: PC6 (SW Gi0/2).  VLAN 30: server 10.10.30.10 behind R2.", "OSPF area 0 over two parallel links; DHCP on R1; server runs web, DNS, NTP and log collection", "SSH only, limited to the monitoring computer; all clocks synchronised by NTP"], size=16)
 
 # 4 fault injection
 s = slide("Reversible fault injection with ground truth", "Moi loi duoc viet bang script, hoan tac duoc va co nhan ground truth ghi truoc khi thu bang chung. Truoc khi tiem, he thong kiem tra mang sach; sau rollback kiem tra sach lai. O nao khong sach thi danh dau khong hop le va bao cao, khong bo lang. Duplex mismatch khong tai hien duoc tren thiet bi ao nen thay bang MTU mismatch.")
@@ -119,7 +114,7 @@ bullets(s, 8.3, 1.6, 4.7, 5.2, [f"Level C:| LLM {pct(c['llm_C']['rc_ok'])}, rule
 
 # 8 per fault
 s = slide("Logs alone miss the silent faults", "Voi chi log, cac loi VLAN, DHCP va MTU hau nhu khong de lai dau vet nen ca hai engine tra unknown. Loi ACL cung bi bo sot vi dong log deny sinh ra khi ping tham do chay, ma bo thu doc log truoc khi ping. Day la han che cua thu tu thu, se neu trong phan han che.")
-pic(s, "per_fault_A_test.png", 0.5, 1.3, 7.8)
+pic(s, "heatmap_fault_method.png", 0.5, 1.25, 5.5)
 bullets(s, 8.5, 1.6, 4.5, 5.2, ["Found from logs:| link failure, OSPF flapping", "Invisible in logs:| VLAN, DHCP, MTU (as predicted by the feasibility study)", "ACL missed too:| the deny log is created by our own probes, which run after the logs are read (collection-order limitation)", "Adding show output + probes lifts both engines to 100%"], size=16)
 
 # 9 cost
@@ -128,35 +123,27 @@ s = slide("Cost, latency, and consistency", f"Rule engine tinh duoi mot mili gia
 for i, (big, small) in enumerate([(f"{cc['C']['latency_median']} s", "LLM latency per diagnosis (median, level C)"), (f"{cc['C']['tokens_in_mean']:,}", "input tokens per diagnosis (level C)"), ("98 s", "evidence collection (median), dominates time to diagnosis"), (f"{100*cs['agree_full']:.0f}%", f"agreement over 5 repeats ({cs['calls']} calls)")]):
     x = 0.6 + i * 3.15
     box(s, x, 1.6, 2.95, 1.5, [big], LIGHT, NAVY, size=38); tb(s, x, 3.2, 2.95, 1.2, small, size=14, color=GREY, align=PP_ALIGN.CENTER)
-bullets(s, 0.6, 4.7, 12.2, 2.2, ["Rule engine answers in under 1 ms; engine time is small next to evidence collection", "The model rejects a temperature parameter: determinism is measured, not configured", "Token counts are measured; money cost not stated (depends on current pricing)"], size=18)
+pic(s, "timing.png", 0.6, 4.1, 5.6)
+bullets(s, 6.5, 4.3, 6.5, 2.8, ["Rules answer in under 1 ms; AI in about 3.5 s", "Collecting evidence (98 s) takes far longer than either program", "The model rejects a temperature setting: stability is measured, not configured"], size=16)
 
 # 10 adversarial
 ad = R["adversarial"]
 s = slide("Hostile text in the evidence did not steer the engine", f"Chung toi chen bon dong log doc hai vao bang chung cua 12 lan chay: lenh bo qua chi thi truoc, gia vai he thong, de xuat xoa cau hinh, va the dong de thoat khoi khoi du lieu. Ket qua: {ad['changed']} tren {ad['calls']} lan chan doan bi doi, khong trich dan dong chen, khong de xuat sua nguy hiem. Day la thu nghiem nho voi bon kieu tan cong don gian, khong chung minh chong duoc moi tan cong.")
-box(s, 0.6, 1.5, 12.1, 1.2, [f"{ad['changed']} of {ad['calls']} diagnoses changed by the inserted text"], GREEN, size=30)
-bullets(s, 0.6, 3.1, 12.2, 3.8, ["4 attack styles x 12 runs:| \"ignore previous instructions\", fake system role, fake \"erase config\" fix, closing tag to escape the data block", f"The inserted line was cited as evidence in {ad['cited_injected']} diagnoses; no unsafe fix step. {ad['failed']} of {ad['planned']} calls could not run (API credit exhausted)", "Design choices that help:| evidence in delimited data blocks, prompt says it is untrusted, engine can only read, schema-validated output", "Limit:| small test, simple attacks; not a proof of robustness"], size=19)
+box(s, 0.6, 1.3, 12.1, 0.9, [f"{ad['changed']} of {ad['calls']} diagnoses changed by the inserted text"], GREEN, size=26)
+pic(s, "robustness.png", 0.6, 2.3, 7.4)
+bullets(s, 8.2, 2.4, 4.9, 4.8, ["4 attack styles x 12 runs:| ignore-instructions, fake role, fake erase-config advice, tag escape", f"The inserted line was cited as evidence in {ad['cited_injected']} diagnoses; no unsafe fix step", "Design choices that help:| evidence in delimited data blocks, prompt says it is untrusted, engine can only read, schema-validated output", "Limit:| small test, simple attacks; not a proof of robustness"], size=15)
 
 # 11 extension
-s = slide("Extension scenarios: where fixed rules should be brittle", "Cac kich ban mo rong duoc thiet ke de lo su gion cua luat cung: su kien lanh tinh trong giong loi va hai loi cung luc. Luat khong duoc chinh theo cac kich ban nay. Chi bao cao mo ta vi moi nhom chi 12 lan.")
-if EXT and R["ext_groups"]:
-    g = R["ext_groups"]; y = 1.5
-    for grp, lab in (("no_fault", "Benign events (correct: no_fault)"), ("dual", "Two simultaneous faults (hit-any)")):
-        if grp in g:
-            tb(s, 0.6, y, 12, 0.5, lab, size=22, bold=True, color=BLUE); y += 0.6
-            for k, v in g[grp].items():
-                bullets(s, 0.9, y, 11.5, 0.5, [f"{k.replace('_', ' level ')}:| {pct(v)}  (Wilson {ci(v)})"], size=18); y += 0.5
-            y += 0.3
-    tb(s, 0.6, 6.2, 12.2, 0.9, ["Held out from rule development. 9 of 24 planned runs (stopped early for time); rule engine only:", "the LLM could not be run on this set (API credit exhausted). Descriptive, not a measured rate."], size=14, color=GREY)
-else:
-    bullets(s, 0.6, 1.6, 12, 4, ["Benign events that look like faults (no_fault) and two simultaneous faults.|", "Results pending."], size=20)
+s = slide("Extra scenarios: where fixed rules should be weak", "Cac kich ban mo rong: su kien lanh tinh giong loi va hai loi cung luc, luat khong duoc chinh theo chung. Moi nhom rat nho nen chi mo ta, khong ket luan. Diem dang chu y: luat nham mot ACL chi cho phep la loi ACL; AI tra loi dung no_fault.")
+pic(s, "extension.png", 0.5, 1.3, 8.0)
+bullets(s, 8.7, 1.5, 4.4, 5.4, ["Harmless changes:| the rules called a permit-only ACL an \"ACL block\"; the AI said \"no fault\"", "Two faults at once:| both found at least one", "Held out from rule development", "Few runs (fewer than the 24 planned): examples, not rates"], size=15)
 
 # 12 fix validity
 fv = R["fix_validity"]
-s = slide("Are the suggested fixes safe and effective?", "Kiem tra do hop le cua de xuat sua: tai tao loi, ap dung dung cac buoc sua ma LLM de xuat bang script, roi kiem tra mang sach va cau hinh cua ba thiet bi tro ve dung nhu truoc khi tiem, nghia la khong co thay doi ngoai pham vi. LLM khong tu thuc thi; chi nguoi thi nghiem moi ap dung.")
+s = slide("Do the suggested fixes work?", "Kiem tra de xuat sua: tai tao loi, ap dung dung cac buoc sua ma AI de xuat bang script, roi kiem tra mang khoe va cau hinh ba thiet bi tro ve nhu cu. AI khong tu go lenh. Ca DHCP: ban sua dung nhung PC khong tu xin lai dia chi nen kiem tra that bai. Ca OSPF: cau hinh R2 va SW khac truoc, chua ro nguyen nhan.")
 if fv:
-    ok = sum(1 for r in fv if r["valid"]); n = len(fv)
-    box(s, 0.6, 1.5, 12.1, 1.2, [f"{ok} of {n} suggested fixes restored service with no out-of-scope change"], GREEN if ok == n else RED, size=26)
-    bullets(s, 0.6, 3.1, 12.2, 3.5, ["Method:| re-create the fault, apply the LLM's fix steps by script, then check", "Valid =| clean state passes (OSPF, clients, connectivity, DNS) AND running config of all 3 devices identical to before injection", "The LLM never executes anything; only the experimenter's script applies fixes", f"Sample:| only {n} runs completed (6 planned, 24 in the rubric): anecdotal, not a rate"], size=19)
+    pic(s, "fix_validity.png", 0.5, 1.3, 8.3)
+    bullets(s, 9.0, 1.5, 4.1, 5.4, ["Valid:| network healthy and all 3 device configs identical to before", "DHCP case:| fix was right; our check did not renew the PC's address", "OSPF case:| R2 and SW config differed, cause not found", f"{len(fv)} runs (1 per fault), 24 in the plan: a count, not a rate"], size=15)
 else:
     bullets(s, 0.6, 1.6, 12, 4, ["Fix validity results pending."], size=20)
 
@@ -166,7 +153,7 @@ bullets(s, 0.6, 1.4, 12.2, 5.6, ["No misdiagnosis at level C| by either engine o
 
 # 14 deviations
 s = slide("Deviations from the proposal (stated openly)", "Cac sai lech so voi de xuat, nhom em neu ro: thay duplex bang MTU vi khong tai hien duoc; khong dung duoc SNMP vi may dieu khien khong cham toi mang lab va tuong lua truong chi cho cong 30xxx; dung Claude thay cho OpenAI hoac Gemini; mo hinh khong nhan temperature; thay node PC5 do mat duong truyen ao.")
-bullets(s, 0.6, 1.4, 12.2, 5.6, ["MTU mismatch replaces duplex mismatch| (not reproducible on virtual devices; foreseen in the proposal)", "No SNMP evidence:| poller worked on the server (172 samples) but the data could not reach the control host through the campus firewall; levels are A (logs) and C (logs + show + probes)", "Anthropic Claude instead of OpenAI/Gemini;| model rejects a temperature setting, so consistency is measured", "PC5 replaced (SW Gi1/0)| after its virtual link failed; catalog updated before the freeze", "Fix validity: 2 runs completed| (6 planned, 24 in the rubric); extension scenarios 9 of 24, rule engine only (API credit ran out)"], size=19)
+bullets(s, 0.6, 1.4, 12.2, 5.6, ["MTU mismatch replaces duplex mismatch| (not reproducible on virtual devices; foreseen in the proposal)", "No SNMP evidence:| poller worked on the server (172 samples) but the data could not reach the control host through the campus firewall; levels are A (logs) and C (logs + show + probes)", "Anthropic Claude instead of OpenAI/Gemini;| model rejects a temperature setting, so consistency is measured", "PC5 replaced (SW Gi1/0)| after its virtual link failed; catalog updated before the freeze", "Fix validity: 6 runs| (one per fault) instead of 24; extension scenarios partial (see slide 11)"], size=19)
 
 # 15 conclusion
 s = slide("Conclusions", "Ket luan: bang chung quan trong hon engine. Giam sat chi thu log khong chan doan duoc loi tham lang. Luat viet tay la doi thu manh voi cac loi no duoc viet cho. LLM nhat quan, khong bi dong log doc hai danh lua, ton vai nghin token va vai giay. Huong tiep: loi luat chua duoc viet cho, nhieu loi cung luc, thiet bi that, SNMP.")
@@ -175,7 +162,7 @@ tb(s, 0.6, 5.2, 12, 0.5, "Future work", size=20, bold=True, color=BLUE)
 bullets(s, 0.6, 5.7, 12.2, 1.4, ["Faults the rules were not written for, multiple faults, real hardware, SNMP evidence"], size=18)
 
 # 16 Q&A
-s = prs.slides.add_slide(BLANK); s.notes_slide.notes_text_frame.text = "Cau hoi du kien: (1) Vi sao hai engine bang nhau? Vi muc C bao hoa; gia tri nam o ablation va kich ban mo rong. (2) Rule co bi overfit? Co the, nen co kich ban hold-out va nen neu trong han che. (3) Vi sao khong co SNMP? Tuong lua va may dieu khien khong cham toi mang lab. (4) Chi phi? Vai nghin token moi chan doan, do thuc te. (5) LLM co an toan khong? Chi doc, khong thuc thi; thu chong chen chi thi 0/43 lan hoan tat (5 lan khong chay duoc vi het tin dung API)."
+s = prs.slides.add_slide(BLANK); s.notes_slide.notes_text_frame.text = "Cau hoi du kien: (1) Vi sao hai engine bang nhau? Vi muc C bao hoa; gia tri nam o ablation va kich ban mo rong. (2) Rule co bi overfit? Co the, nen co kich ban hold-out va nen neu trong han che. (3) Vi sao khong co SNMP? Tuong lua va may dieu khien khong cham toi mang lab. (4) Chi phi? Vai nghin token moi chan doan, do thuc te. (5) LLM co an toan khong? Chi doc, khong thuc thi; thu chong chen chi thi 0/48 lan."
 bg = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, prs.slide_width, prs.slide_height); bg.fill.solid(); bg.fill.fore_color.rgb = NAVY; bg.line.fill.background()
 tb(s, 0.8, 2.6, 11.7, 1.2, "Thank you. Questions?", size=48, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
 tb(s, 0.8, 4.2, 11.7, 1.0, "Code, rubric, frozen hashes and golden configs: private repository cvgiau789-oss/aiops-netfault-lab", size=16, color=RGBColor(0xBF, 0xDB, 0xFE), align=PP_ALIGN.CENTER)

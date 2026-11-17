@@ -60,3 +60,9 @@
 - Sai lệch đã ghi trong rubric và Report: duplex->MTU, không SNMP, Claude, không temperature, PC5 thay node, E1 no_fault, fix validity 6 lần, E1/E2 9 ô.
 - Tài liệu: report/AIOps_Network_Fault_Diagnosis_Report.docx và report/AIOps_Fault_Diagnosis_Presentation.pptx, sinh bằng report/build_report.py và report/build_slides.py từ report/results.json (chạy lại `.venv/bin/python -m aiopslab.results_json` rồi hai script này khi dữ liệu đổi). CHƯA xem trước bằng Word/PowerPoint (máy không có LibreOffice): cần người mở kiểm tra bố cục.
 - Việc còn lại: nạp tín dụng API và chạy LLM trên ext (tùy chọn); hoàn thiện E1/E2 (tùy chọn); tập thuyết trình; hỏi thầy hạn nộp file; xem lại bố cục Word/PowerPoint.
+
+## 2026-11-17 (tối): bản cuối
+- Kịch bản mở rộng 24/24 ô hợp lệ. Hai lỗi cùng lúc (hit-any): luật C 12/12, AI C 11/12; lành tính (no_fault): luật C 9/12, AI C 10/12. 3 trong 48 câu trả lời của AI (mức C, ca khó) không có JSON hợp lệ sau 1 lần thử lại, tính là sai và đã nêu trong Report.
+- Chống chèn chỉ thị 48/48 hoàn tất (0 đổi). Fix validity 6 lần (4 hợp lệ). Đã nạp tín dụng API.
+- Report và slide dùng ảnh PNETLab thật (report/figures/pnetlab_topology.png, giữ logo) và 10 biểu đồ từ dữ liệu thật; viết lại bằng tiếng Anh đơn giản.
+- Thư mục nộp: CSN 301/Nop_bai_CSN301_Group3/. Chưa xem trước bố cục bằng Word/PowerPoint.
