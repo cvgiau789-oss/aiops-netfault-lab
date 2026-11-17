@@ -21,3 +21,7 @@ server/01_netplan.sh
 server/02_services.sh
 server/all_in_one.sh
 show_*.txt
+
+# san pham nop: giu bao cao va slide trong repo rieng tu de ban giao
+!report/*.docx
+!report/*.pptx

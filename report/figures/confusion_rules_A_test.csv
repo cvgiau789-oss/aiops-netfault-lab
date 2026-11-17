@@ -1,0 +1,8 @@
+fault,link_failure,ospf_flapping,vlan_misconfig,acl_block,dhcp_exhaustion,mtu_mismatch,no_fault,unknown,invalid
+link_failure,9,0,0,0,0,0,0,1,0
+ospf_flapping,0,10,0,0,0,0,0,0,0
+vlan_misconfig,0,0,0,0,0,0,0,10,0
+acl_block,0,0,0,0,0,0,0,10,0
+dhcp_exhaustion,0,0,0,0,0,0,0,10,0
+mtu_mismatch,8,0,0,1,0,0,0,1,0
+no_fault,0,0,0,0,0,0,0,0,0

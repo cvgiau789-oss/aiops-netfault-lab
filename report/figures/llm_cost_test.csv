@@ -1,0 +1,3 @@
+level,n,tokens_in_mean,tokens_out_mean,latency_median_s,latency_p90_s,tokens_in_total,tokens_out_total
+A,60,2397,348,3.03,7.13,143791,20894
+C,60,8233,439,3.46,6.66,493955,26325

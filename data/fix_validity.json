@@ -1,0 +1,63 @@
+[
+  {
+    "run_id": "T-009",
+    "fault": "link_failure",
+    "variant": "lf_r1_gi01",
+    "steps": [
+      {
+        "action": "no_shutdown",
+        "device": "R1",
+        "interface": "GigabitEthernet0/1",
+        "params": {}
+      }
+    ],
+    "t": "2026-11-17T08:44:09.254Z",
+    "cfg_errors": [],
+    "clean": true,
+    "state": {
+      "ospf_full": 2,
+      "PC5_ip": "10.10.10.11/24",
+      "PC5_ping_ok": 2,
+      "PC6_ip": "10.10.20.11/24",
+      "PC6_ping_ok": 2,
+      "PC6_dns_ok": 1,
+      "clean": true,
+      "t": "2026-11-17T08:45:46.082Z"
+    },
+    "config_unchanged": true,
+    "changed_devices": [],
+    "valid": true
+  },
+  {
+    "run_id": "T-014",
+    "fault": "ospf_flapping",
+    "variant": "of_r2_gi03",
+    "steps": [
+      {
+        "action": "restore_ospf_state",
+        "device": "R2",
+        "interface": "GigabitEthernet0/3",
+        "params": {}
+      }
+    ],
+    "t": "2026-11-17T08:46:48.780Z",
+    "cfg_errors": [],
+    "clean": true,
+    "state": {
+      "ospf_full": 2,
+      "PC5_ip": "10.10.10.11/24",
+      "PC5_ping_ok": 2,
+      "PC6_ip": "10.10.20.11/24",
+      "PC6_ping_ok": 2,
+      "PC6_dns_ok": 1,
+      "clean": true,
+      "t": "2026-11-17T08:49:53.395Z"
+    },
+    "config_unchanged": false,
+    "changed_devices": [
+      "R2",
+      "SW"
+    ],
+    "valid": false
+  }
+]

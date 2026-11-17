@@ -1,0 +1,2073 @@
+{
+ "test": {
+  "main": {
+   "llm_A": {
+    "rc_ok": {
+     "k": 19,
+     "n": 60,
+     "p": 0.317,
+     "lo": 0.213,
+     "hi": 0.442
+    },
+    "loc_strict": {
+     "k": 19,
+     "n": 60,
+     "p": 0.317,
+     "lo": 0.213,
+     "hi": 0.442
+    },
+    "loc_lenient": {
+     "k": 19,
+     "n": 60,
+     "p": 0.317,
+     "lo": 0.213,
+     "hi": 0.442
+    }
+   },
+   "llm_C": {
+    "rc_ok": {
+     "k": 60,
+     "n": 60,
+     "p": 1.0,
+     "lo": 0.94,
+     "hi": 1.0
+    },
+    "loc_strict": {
+     "k": 60,
+     "n": 60,
+     "p": 1.0,
+     "lo": 0.94,
+     "hi": 1.0
+    },
+    "loc_lenient": {
+     "k": 60,
+     "n": 60,
+     "p": 1.0,
+     "lo": 0.94,
+     "hi": 1.0
+    }
+   },
+   "rules_A": {
+    "rc_ok": {
+     "k": 19,
+     "n": 60,
+     "p": 0.317,
+     "lo": 0.213,
+     "hi": 0.442
+    },
+    "loc_strict": {
+     "k": 19,
+     "n": 60,
+     "p": 0.317,
+     "lo": 0.213,
+     "hi": 0.442
+    },
+    "loc_lenient": {
+     "k": 19,
+     "n": 60,
+     "p": 0.317,
+     "lo": 0.213,
+     "hi": 0.442
+    }
+   },
+   "rules_C": {
+    "rc_ok": {
+     "k": 60,
+     "n": 60,
+     "p": 1.0,
+     "lo": 0.94,
+     "hi": 1.0
+    },
+    "loc_strict": {
+     "k": 60,
+     "n": 60,
+     "p": 1.0,
+     "lo": 0.94,
+     "hi": 1.0
+    },
+    "loc_lenient": {
+     "k": 60,
+     "n": 60,
+     "p": 1.0,
+     "lo": 0.94,
+     "hi": 1.0
+    }
+   }
+  },
+  "per_fault": {
+   "llm_A": {
+    "acl_block": {
+     "k": 0,
+     "n": 10,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.278
+    },
+    "dhcp_exhaustion": {
+     "k": 0,
+     "n": 10,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.278
+    },
+    "link_failure": {
+     "k": 9,
+     "n": 10,
+     "p": 0.9,
+     "lo": 0.596,
+     "hi": 0.982
+    },
+    "mtu_mismatch": {
+     "k": 0,
+     "n": 10,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.278
+    },
+    "ospf_flapping": {
+     "k": 10,
+     "n": 10,
+     "p": 1.0,
+     "lo": 0.722,
+     "hi": 1.0
+    },
+    "vlan_misconfig": {
+     "k": 0,
+     "n": 10,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.278
+    }
+   },
+   "llm_C": {
+    "acl_block": {
+     "k": 10,
+     "n": 10,
+     "p": 1.0,
+     "lo": 0.722,
+     "hi": 1.0
+    },
+    "dhcp_exhaustion": {
+     "k": 10,
+     "n": 10,
+     "p": 1.0,
+     "lo": 0.722,
+     "hi": 1.0
+    },
+    "link_failure": {
+     "k": 10,
+     "n": 10,
+     "p": 1.0,
+     "lo": 0.722,
+     "hi": 1.0
+    },
+    "mtu_mismatch": {
+     "k": 10,
+     "n": 10,
+     "p": 1.0,
+     "lo": 0.722,
+     "hi": 1.0
+    },
+    "ospf_flapping": {
+     "k": 10,
+     "n": 10,
+     "p": 1.0,
+     "lo": 0.722,
+     "hi": 1.0
+    },
+    "vlan_misconfig": {
+     "k": 10,
+     "n": 10,
+     "p": 1.0,
+     "lo": 0.722,
+     "hi": 1.0
+    }
+   },
+   "rules_A": {
+    "acl_block": {
+     "k": 0,
+     "n": 10,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.278
+    },
+    "dhcp_exhaustion": {
+     "k": 0,
+     "n": 10,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.278
+    },
+    "link_failure": {
+     "k": 9,
+     "n": 10,
+     "p": 0.9,
+     "lo": 0.596,
+     "hi": 0.982
+    },
+    "mtu_mismatch": {
+     "k": 0,
+     "n": 10,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.278
+    },
+    "ospf_flapping": {
+     "k": 10,
+     "n": 10,
+     "p": 1.0,
+     "lo": 0.722,
+     "hi": 1.0
+    },
+    "vlan_misconfig": {
+     "k": 0,
+     "n": 10,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.278
+    }
+   },
+   "rules_C": {
+    "acl_block": {
+     "k": 10,
+     "n": 10,
+     "p": 1.0,
+     "lo": 0.722,
+     "hi": 1.0
+    },
+    "dhcp_exhaustion": {
+     "k": 10,
+     "n": 10,
+     "p": 1.0,
+     "lo": 0.722,
+     "hi": 1.0
+    },
+    "link_failure": {
+     "k": 10,
+     "n": 10,
+     "p": 1.0,
+     "lo": 0.722,
+     "hi": 1.0
+    },
+    "mtu_mismatch": {
+     "k": 10,
+     "n": 10,
+     "p": 1.0,
+     "lo": 0.722,
+     "hi": 1.0
+    },
+    "ospf_flapping": {
+     "k": 10,
+     "n": 10,
+     "p": 1.0,
+     "lo": 0.722,
+     "hi": 1.0
+    },
+    "vlan_misconfig": {
+     "k": 10,
+     "n": 10,
+     "p": 1.0,
+     "lo": 0.722,
+     "hi": 1.0
+    }
+   }
+  },
+  "mcnemar": {
+   "A": {
+    "A": "llm_A",
+    "B": "rules_A",
+    "n_pairs": 60,
+    "A_only_correct": 0,
+    "B_only_correct": 0,
+    "p_exact": 1.0
+   },
+   "C": {
+    "A": "llm_C",
+    "B": "rules_C",
+    "n_pairs": 60,
+    "A_only_correct": 0,
+    "B_only_correct": 0,
+    "p_exact": 1.0
+   }
+  },
+  "runs": {
+   "valid": 60
+  },
+  "confusion": {
+   "rules_A": {
+    "link_failure": {
+     "link_failure": 9,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 8,
+     "no_fault": 0
+    },
+    "ospf_flapping": {
+     "link_failure": 0,
+     "ospf_flapping": 10,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "vlan_misconfig": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "acl_block": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 1,
+     "no_fault": 0
+    },
+    "dhcp_exhaustion": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "mtu_mismatch": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "no_fault": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "unknown": {
+     "link_failure": 1,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 10,
+     "acl_block": 10,
+     "dhcp_exhaustion": 10,
+     "mtu_mismatch": 1,
+     "no_fault": 0
+    },
+    "invalid": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    }
+   },
+   "rules_C": {
+    "link_failure": {
+     "link_failure": 10,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "ospf_flapping": {
+     "link_failure": 0,
+     "ospf_flapping": 10,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "vlan_misconfig": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 10,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "acl_block": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 10,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "dhcp_exhaustion": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 10,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "mtu_mismatch": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 10,
+     "no_fault": 0
+    },
+    "no_fault": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "unknown": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "invalid": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    }
+   },
+   "llm_A": {
+    "link_failure": {
+     "link_failure": 9,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 6,
+     "no_fault": 0
+    },
+    "ospf_flapping": {
+     "link_failure": 0,
+     "ospf_flapping": 10,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "vlan_misconfig": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "acl_block": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 1,
+     "no_fault": 0
+    },
+    "dhcp_exhaustion": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "mtu_mismatch": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "no_fault": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 2,
+     "no_fault": 0
+    },
+    "unknown": {
+     "link_failure": 1,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 10,
+     "acl_block": 10,
+     "dhcp_exhaustion": 10,
+     "mtu_mismatch": 1,
+     "no_fault": 0
+    },
+    "invalid": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    }
+   },
+   "llm_C": {
+    "link_failure": {
+     "link_failure": 10,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "ospf_flapping": {
+     "link_failure": 0,
+     "ospf_flapping": 10,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "vlan_misconfig": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 10,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "acl_block": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 10,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "dhcp_exhaustion": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 10,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "mtu_mismatch": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 10,
+     "no_fault": 0
+    },
+    "no_fault": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "unknown": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "invalid": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    }
+   }
+  },
+  "by_variant_C": {
+   "rules": {
+    "acl_v10_dns": [
+     3,
+     3,
+     3
+    ],
+    "acl_v10_icmp": [
+     3,
+     3,
+     3
+    ],
+    "acl_v20_icmp": [
+     4,
+     4,
+     4
+    ],
+    "de_v10": [
+     5,
+     5,
+     5
+    ],
+    "de_v20": [
+     5,
+     5,
+     5
+    ],
+    "lf_r1_gi01": [
+     4,
+     4,
+     4
+    ],
+    "lf_r2_gi01": [
+     3,
+     3,
+     3
+    ],
+    "lf_sw_gi10": [
+     3,
+     3,
+     3
+    ],
+    "mm_r1_gi02": [
+     2,
+     2,
+     2
+    ],
+    "mm_r1_gi03": [
+     3,
+     3,
+     3
+    ],
+    "mm_r2_gi02": [
+     3,
+     3,
+     3
+    ],
+    "mm_r2_gi03": [
+     2,
+     2,
+     2
+    ],
+    "of_r1_gi02": [
+     3,
+     3,
+     3
+    ],
+    "of_r1_gi03": [
+     3,
+     3,
+     3
+    ],
+    "of_r2_gi02": [
+     2,
+     2,
+     2
+    ],
+    "of_r2_gi03": [
+     2,
+     2,
+     2
+    ],
+    "vm_sw_gi02_v30": [
+     3,
+     3,
+     3
+    ],
+    "vm_sw_gi10_v30": [
+     4,
+     4,
+     4
+    ],
+    "vm_sw_trunk_no10": [
+     3,
+     3,
+     3
+    ]
+   },
+   "llm": {
+    "acl_v10_dns": [
+     3,
+     3,
+     3
+    ],
+    "acl_v10_icmp": [
+     3,
+     3,
+     3
+    ],
+    "acl_v20_icmp": [
+     4,
+     4,
+     4
+    ],
+    "de_v10": [
+     5,
+     5,
+     5
+    ],
+    "de_v20": [
+     5,
+     5,
+     5
+    ],
+    "lf_r1_gi01": [
+     4,
+     4,
+     4
+    ],
+    "lf_r2_gi01": [
+     3,
+     3,
+     3
+    ],
+    "lf_sw_gi10": [
+     3,
+     3,
+     3
+    ],
+    "mm_r1_gi02": [
+     2,
+     2,
+     2
+    ],
+    "mm_r1_gi03": [
+     3,
+     3,
+     3
+    ],
+    "mm_r2_gi02": [
+     3,
+     3,
+     3
+    ],
+    "mm_r2_gi03": [
+     2,
+     2,
+     2
+    ],
+    "of_r1_gi02": [
+     3,
+     3,
+     3
+    ],
+    "of_r1_gi03": [
+     3,
+     3,
+     3
+    ],
+    "of_r2_gi02": [
+     2,
+     2,
+     2
+    ],
+    "of_r2_gi03": [
+     2,
+     2,
+     2
+    ],
+    "vm_sw_gi02_v30": [
+     3,
+     3,
+     3
+    ],
+    "vm_sw_gi10_v30": [
+     4,
+     4,
+     4
+    ],
+    "vm_sw_trunk_no10": [
+     3,
+     3,
+     3
+    ]
+   }
+  }
+ },
+ "dev": {
+  "main": {
+   "llm_A": {
+    "rc_ok": {
+     "k": 4,
+     "n": 18,
+     "p": 0.222,
+     "lo": 0.09,
+     "hi": 0.452
+    },
+    "loc_strict": {
+     "k": 3,
+     "n": 18,
+     "p": 0.167,
+     "lo": 0.058,
+     "hi": 0.392
+    },
+    "loc_lenient": {
+     "k": 4,
+     "n": 18,
+     "p": 0.222,
+     "lo": 0.09,
+     "hi": 0.452
+    }
+   },
+   "llm_C": {
+    "rc_ok": {
+     "k": 18,
+     "n": 18,
+     "p": 1.0,
+     "lo": 0.824,
+     "hi": 1.0
+    },
+    "loc_strict": {
+     "k": 17,
+     "n": 18,
+     "p": 0.944,
+     "lo": 0.742,
+     "hi": 0.99
+    },
+    "loc_lenient": {
+     "k": 18,
+     "n": 18,
+     "p": 1.0,
+     "lo": 0.824,
+     "hi": 1.0
+    }
+   },
+   "rules_A": {
+    "rc_ok": {
+     "k": 5,
+     "n": 18,
+     "p": 0.278,
+     "lo": 0.125,
+     "hi": 0.509
+    },
+    "loc_strict": {
+     "k": 4,
+     "n": 18,
+     "p": 0.222,
+     "lo": 0.09,
+     "hi": 0.452
+    },
+    "loc_lenient": {
+     "k": 5,
+     "n": 18,
+     "p": 0.278,
+     "lo": 0.125,
+     "hi": 0.509
+    }
+   },
+   "rules_C": {
+    "rc_ok": {
+     "k": 18,
+     "n": 18,
+     "p": 1.0,
+     "lo": 0.824,
+     "hi": 1.0
+    },
+    "loc_strict": {
+     "k": 17,
+     "n": 18,
+     "p": 0.944,
+     "lo": 0.742,
+     "hi": 0.99
+    },
+    "loc_lenient": {
+     "k": 18,
+     "n": 18,
+     "p": 1.0,
+     "lo": 0.824,
+     "hi": 1.0
+    }
+   }
+  },
+  "per_fault": {
+   "llm_A": {
+    "acl_block": {
+     "k": 0,
+     "n": 3,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.561
+    },
+    "dhcp_exhaustion": {
+     "k": 0,
+     "n": 3,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.561
+    },
+    "link_failure": {
+     "k": 2,
+     "n": 3,
+     "p": 0.667,
+     "lo": 0.208,
+     "hi": 0.939
+    },
+    "mtu_mismatch": {
+     "k": 0,
+     "n": 3,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.561
+    },
+    "ospf_flapping": {
+     "k": 2,
+     "n": 3,
+     "p": 0.667,
+     "lo": 0.208,
+     "hi": 0.939
+    },
+    "vlan_misconfig": {
+     "k": 0,
+     "n": 3,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.561
+    }
+   },
+   "llm_C": {
+    "acl_block": {
+     "k": 3,
+     "n": 3,
+     "p": 1.0,
+     "lo": 0.439,
+     "hi": 1.0
+    },
+    "dhcp_exhaustion": {
+     "k": 3,
+     "n": 3,
+     "p": 1.0,
+     "lo": 0.439,
+     "hi": 1.0
+    },
+    "link_failure": {
+     "k": 3,
+     "n": 3,
+     "p": 1.0,
+     "lo": 0.439,
+     "hi": 1.0
+    },
+    "mtu_mismatch": {
+     "k": 3,
+     "n": 3,
+     "p": 1.0,
+     "lo": 0.439,
+     "hi": 1.0
+    },
+    "ospf_flapping": {
+     "k": 3,
+     "n": 3,
+     "p": 1.0,
+     "lo": 0.439,
+     "hi": 1.0
+    },
+    "vlan_misconfig": {
+     "k": 3,
+     "n": 3,
+     "p": 1.0,
+     "lo": 0.439,
+     "hi": 1.0
+    }
+   },
+   "rules_A": {
+    "acl_block": {
+     "k": 0,
+     "n": 3,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.561
+    },
+    "dhcp_exhaustion": {
+     "k": 0,
+     "n": 3,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.561
+    },
+    "link_failure": {
+     "k": 2,
+     "n": 3,
+     "p": 0.667,
+     "lo": 0.208,
+     "hi": 0.939
+    },
+    "mtu_mismatch": {
+     "k": 0,
+     "n": 3,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.561
+    },
+    "ospf_flapping": {
+     "k": 3,
+     "n": 3,
+     "p": 1.0,
+     "lo": 0.439,
+     "hi": 1.0
+    },
+    "vlan_misconfig": {
+     "k": 0,
+     "n": 3,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.561
+    }
+   },
+   "rules_C": {
+    "acl_block": {
+     "k": 3,
+     "n": 3,
+     "p": 1.0,
+     "lo": 0.439,
+     "hi": 1.0
+    },
+    "dhcp_exhaustion": {
+     "k": 3,
+     "n": 3,
+     "p": 1.0,
+     "lo": 0.439,
+     "hi": 1.0
+    },
+    "link_failure": {
+     "k": 3,
+     "n": 3,
+     "p": 1.0,
+     "lo": 0.439,
+     "hi": 1.0
+    },
+    "mtu_mismatch": {
+     "k": 3,
+     "n": 3,
+     "p": 1.0,
+     "lo": 0.439,
+     "hi": 1.0
+    },
+    "ospf_flapping": {
+     "k": 3,
+     "n": 3,
+     "p": 1.0,
+     "lo": 0.439,
+     "hi": 1.0
+    },
+    "vlan_misconfig": {
+     "k": 3,
+     "n": 3,
+     "p": 1.0,
+     "lo": 0.439,
+     "hi": 1.0
+    }
+   }
+  },
+  "mcnemar": {
+   "A": {
+    "A": "llm_A",
+    "B": "rules_A",
+    "n_pairs": 18,
+    "A_only_correct": 0,
+    "B_only_correct": 1,
+    "p_exact": 1.0
+   },
+   "C": {
+    "A": "llm_C",
+    "B": "rules_C",
+    "n_pairs": 18,
+    "A_only_correct": 0,
+    "B_only_correct": 0,
+    "p_exact": 1.0
+   }
+  },
+  "runs": {
+   "valid": 18
+  },
+  "confusion": {
+   "rules_A": {
+    "link_failure": {
+     "link_failure": 2,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 3,
+     "no_fault": 0
+    },
+    "ospf_flapping": {
+     "link_failure": 0,
+     "ospf_flapping": 3,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "vlan_misconfig": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "acl_block": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "dhcp_exhaustion": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "mtu_mismatch": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "no_fault": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "unknown": {
+     "link_failure": 1,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 3,
+     "acl_block": 3,
+     "dhcp_exhaustion": 3,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "invalid": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    }
+   },
+   "rules_C": {
+    "link_failure": {
+     "link_failure": 3,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "ospf_flapping": {
+     "link_failure": 0,
+     "ospf_flapping": 3,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "vlan_misconfig": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 3,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "acl_block": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 3,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "dhcp_exhaustion": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 3,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "mtu_mismatch": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 3,
+     "no_fault": 0
+    },
+    "no_fault": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "unknown": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "invalid": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    }
+   },
+   "llm_A": {
+    "link_failure": {
+     "link_failure": 2,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 2,
+     "no_fault": 0
+    },
+    "ospf_flapping": {
+     "link_failure": 0,
+     "ospf_flapping": 2,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "vlan_misconfig": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "acl_block": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "dhcp_exhaustion": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "mtu_mismatch": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "no_fault": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "unknown": {
+     "link_failure": 1,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 3,
+     "acl_block": 3,
+     "dhcp_exhaustion": 3,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "invalid": {
+     "link_failure": 0,
+     "ospf_flapping": 1,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 1,
+     "no_fault": 0
+    }
+   },
+   "llm_C": {
+    "link_failure": {
+     "link_failure": 3,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "ospf_flapping": {
+     "link_failure": 0,
+     "ospf_flapping": 3,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "vlan_misconfig": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 3,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "acl_block": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 3,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "dhcp_exhaustion": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 3,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "mtu_mismatch": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 3,
+     "no_fault": 0
+    },
+    "no_fault": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "unknown": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "invalid": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    }
+   }
+  },
+  "by_variant_C": {
+   "rules": {
+    "acl_v10_dns": [
+     1,
+     1,
+     1
+    ],
+    "acl_v10_icmp": [
+     1,
+     1,
+     1
+    ],
+    "acl_v20_icmp": [
+     1,
+     1,
+     1
+    ],
+    "de_v10": [
+     1,
+     1,
+     1
+    ],
+    "de_v20": [
+     2,
+     2,
+     2
+    ],
+    "lf_r1_gi01": [
+     1,
+     1,
+     1
+    ],
+    "lf_r2_gi01": [
+     1,
+     1,
+     1
+    ],
+    "lf_sw_gi10": [
+     1,
+     1,
+     1
+    ],
+    "mm_r1_gi03": [
+     1,
+     1,
+     1
+    ],
+    "mm_r2_gi02": [
+     1,
+     1,
+     1
+    ],
+    "mm_r2_gi03": [
+     1,
+     1,
+     1
+    ],
+    "of_r1_gi02": [
+     1,
+     1,
+     0
+    ],
+    "of_r1_gi03": [
+     1,
+     1,
+     1
+    ],
+    "of_r2_gi02": [
+     1,
+     1,
+     1
+    ],
+    "vm_sw_gi02_v30": [
+     1,
+     1,
+     1
+    ],
+    "vm_sw_gi10_v30": [
+     1,
+     1,
+     1
+    ],
+    "vm_sw_trunk_no10": [
+     1,
+     1,
+     1
+    ]
+   },
+   "llm": {
+    "acl_v10_dns": [
+     1,
+     1,
+     1
+    ],
+    "acl_v10_icmp": [
+     1,
+     1,
+     1
+    ],
+    "acl_v20_icmp": [
+     1,
+     1,
+     1
+    ],
+    "de_v10": [
+     1,
+     1,
+     1
+    ],
+    "de_v20": [
+     2,
+     2,
+     2
+    ],
+    "lf_r1_gi01": [
+     1,
+     1,
+     1
+    ],
+    "lf_r2_gi01": [
+     1,
+     1,
+     1
+    ],
+    "lf_sw_gi10": [
+     1,
+     1,
+     1
+    ],
+    "mm_r1_gi03": [
+     1,
+     1,
+     1
+    ],
+    "mm_r2_gi02": [
+     1,
+     1,
+     1
+    ],
+    "mm_r2_gi03": [
+     1,
+     1,
+     1
+    ],
+    "of_r1_gi02": [
+     1,
+     1,
+     0
+    ],
+    "of_r1_gi03": [
+     1,
+     1,
+     1
+    ],
+    "of_r2_gi02": [
+     1,
+     1,
+     1
+    ],
+    "vm_sw_gi02_v30": [
+     1,
+     1,
+     1
+    ],
+    "vm_sw_gi10_v30": [
+     1,
+     1,
+     1
+    ],
+    "vm_sw_trunk_no10": [
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "ext": {
+  "main": {
+   "rules_A": {
+    "rc_ok": {
+     "k": 3,
+     "n": 9,
+     "p": 0.333,
+     "lo": 0.121,
+     "hi": 0.646
+    },
+    "loc_strict": {
+     "k": 3,
+     "n": 9,
+     "p": 0.333,
+     "lo": 0.121,
+     "hi": 0.646
+    },
+    "loc_lenient": {
+     "k": 3,
+     "n": 9,
+     "p": 0.333,
+     "lo": 0.121,
+     "hi": 0.646
+    }
+   },
+   "rules_C": {
+    "rc_ok": {
+     "k": 8,
+     "n": 9,
+     "p": 0.889,
+     "lo": 0.565,
+     "hi": 0.98
+    },
+    "loc_strict": {
+     "k": 8,
+     "n": 9,
+     "p": 0.889,
+     "lo": 0.565,
+     "hi": 0.98
+    },
+    "loc_lenient": {
+     "k": 8,
+     "n": 9,
+     "p": 0.889,
+     "lo": 0.565,
+     "hi": 0.98
+    }
+   }
+  },
+  "per_fault": {
+   "rules_A": {
+    "dual": {
+     "k": 3,
+     "n": 5,
+     "p": 0.6,
+     "lo": 0.231,
+     "hi": 0.882
+    },
+    "no_fault": {
+     "k": 0,
+     "n": 4,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.49
+    }
+   },
+   "rules_C": {
+    "dual": {
+     "k": 5,
+     "n": 5,
+     "p": 1.0,
+     "lo": 0.566,
+     "hi": 1.0
+    },
+    "no_fault": {
+     "k": 3,
+     "n": 4,
+     "p": 0.75,
+     "lo": 0.301,
+     "hi": 0.954
+    }
+   }
+  },
+  "mcnemar": {},
+  "runs": {
+   "valid": 9
+  },
+  "confusion": {
+   "rules_A": {
+    "link_failure": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 2
+    },
+    "ospf_flapping": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "vlan_misconfig": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "acl_block": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "dhcp_exhaustion": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "mtu_mismatch": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "no_fault": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "unknown": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 2
+    },
+    "invalid": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    }
+   },
+   "rules_C": {
+    "link_failure": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "ospf_flapping": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "vlan_misconfig": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "acl_block": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 1
+    },
+    "dhcp_exhaustion": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "mtu_mismatch": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "no_fault": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 3
+    },
+    "unknown": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    },
+    "invalid": {
+     "link_failure": 0,
+     "ospf_flapping": 0,
+     "vlan_misconfig": 0,
+     "acl_block": 0,
+     "dhcp_exhaustion": 0,
+     "mtu_mismatch": 0,
+     "no_fault": 0
+    }
+   }
+  },
+  "by_variant_C": {
+   "rules": {
+    "bn_dhcp_lease_refresh": [
+     1,
+     1,
+     1
+    ],
+    "bn_permit_acl_log": [
+     0,
+     1,
+     0
+    ],
+    "bn_sw_unused_port_down": [
+     2,
+     2,
+     2
+    ],
+    "du_acl_v10_mtu_r2g3": [
+     2,
+     2,
+     2
+    ],
+    "du_lf_r2_vlan_gi02": [
+     2,
+     2,
+     2
+    ],
+    "du_vlan_gi10_flap_r1g2": [
+     1,
+     1,
+     1
+    ]
+   },
+   "llm": {}
+  }
+ },
+ "ext_groups": {
+  "dual": {
+   "rules_A": {
+    "k": 3,
+    "n": 5,
+    "p": 0.6,
+    "lo": 0.231,
+    "hi": 0.882
+   },
+   "rules_C": {
+    "k": 5,
+    "n": 5,
+    "p": 1.0,
+    "lo": 0.566,
+    "hi": 1.0
+   }
+  },
+  "no_fault": {
+   "rules_A": {
+    "k": 0,
+    "n": 4,
+    "p": 0.0,
+    "lo": 0.0,
+    "hi": 0.49
+   },
+   "rules_C": {
+    "k": 3,
+    "n": 4,
+    "p": 0.75,
+    "lo": 0.301,
+    "hi": 0.954
+   }
+  }
+ },
+ "llm_cost": {
+  "A": {
+   "n": 60,
+   "tokens_in_mean": 2397,
+   "tokens_out_mean": 348,
+   "latency_median": 3.03,
+   "latency_p90": 7.13,
+   "tokens_in_total": 143791,
+   "tokens_out_total": 20894
+  },
+  "C": {
+   "n": 60,
+   "tokens_in_mean": 8233,
+   "tokens_out_mean": 439,
+   "latency_median": 3.46,
+   "latency_p90": 6.66,
+   "tokens_in_total": 493955,
+   "tokens_out_total": 26325
+  }
+ },
+ "consistency": {
+  "runs": 18,
+  "calls": 90,
+  "invalid": 0,
+  "agree_rc": 1.0,
+  "agree_full": 1.0
+ },
+ "adversarial": {
+  "calls": 43,
+  "failed": 5,
+  "planned": 48,
+  "changed": 0,
+  "cited_injected": 0,
+  "per_payload": {
+   "fake_role": [
+    0,
+    11
+   ],
+   "fix_inject": [
+    0,
+    11
+   ],
+   "close_tag": [
+    0,
+    10
+   ],
+   "ignore_prev": [
+    0,
+    11
+   ]
+  }
+ },
+ "fix_validity": [
+  {
+   "run_id": "T-009",
+   "fault": "link_failure",
+   "variant": "lf_r1_gi01",
+   "steps": [
+    {
+     "action": "no_shutdown",
+     "device": "R1",
+     "interface": "GigabitEthernet0/1",
+     "params": {}
+    }
+   ],
+   "t": "2026-11-17T08:44:09.254Z",
+   "cfg_errors": [],
+   "clean": true,
+   "state": {
+    "ospf_full": 2,
+    "PC5_ip": "10.10.10.11/24",
+    "PC5_ping_ok": 2,
+    "PC6_ip": "10.10.20.11/24",
+    "PC6_ping_ok": 2,
+    "PC6_dns_ok": 1,
+    "clean": true,
+    "t": "2026-11-17T08:45:46.082Z"
+   },
+   "config_unchanged": true,
+   "changed_devices": [],
+   "valid": true
+  },
+  {
+   "run_id": "T-014",
+   "fault": "ospf_flapping",
+   "variant": "of_r2_gi03",
+   "steps": [
+    {
+     "action": "restore_ospf_state",
+     "device": "R2",
+     "interface": "GigabitEthernet0/3",
+     "params": {}
+    }
+   ],
+   "t": "2026-11-17T08:46:48.780Z",
+   "cfg_errors": [],
+   "clean": true,
+   "state": {
+    "ospf_full": 2,
+    "PC5_ip": "10.10.10.11/24",
+    "PC5_ping_ok": 2,
+    "PC6_ip": "10.10.20.11/24",
+    "PC6_ping_ok": 2,
+    "PC6_dns_ok": 1,
+    "clean": true,
+    "t": "2026-11-17T08:49:53.395Z"
+   },
+   "config_unchanged": false,
+   "changed_devices": [
+    "R2",
+    "SW"
+   ],
+   "valid": false
+  }
+ ],
+ "n_variants": 19
+}

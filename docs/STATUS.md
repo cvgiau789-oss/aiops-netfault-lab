@@ -46,3 +46,17 @@
 - Chi phí đo thật (mức C): trung vị ~7.300 token vào, ~500 token ra, ~5 giây/lần. Ước lượng cả đợt: ~1,3 triệu token vào (60 test x A,B,C + 90 lần nhất quán mức C).
 - Dữ liệu dev cũ (prompt/rule/schema trước khi chỉnh) giữ dưới tên `old_*` trong data/dev/D-*/.
 - Chưa đóng băng. Đóng băng dự kiến 17/11: tag git `engines-frozen`, commit lịch test.
+
+## 2026-11-16 (khuya): đóng băng và bắt đầu tập test
+- SNMP bị bỏ khỏi thí nghiệm (tường lửa trường chỉ cho cổng 30xxx/8443; cổng Telnet phụ 40092/39092 bị chặn; map sang 30950 không có tiến trình lắng nghe). Hai mức bằng chứng: A (log), C (log + show + probe). Đã ghi trong rubric (phụ lục), README, REPORT_DRAFT.
+- Đóng băng: commit 94ea330, tag `rubric-v1` (trên commit đầu) và `engines-frozen`, đã push GitHub. Hash trong docs/FREEZE.md.
+- Tập test (60 lần) đang thu bằng chứng, log ở data/logs/test_run_*.log; ô nào hợp lệ sẽ được bỏ qua khi chạy lại. Sau khi xong: `.venv/bin/python -m aiopslab.run_engines test rules` rồi `... test llm` (cần `. ~/.aiops_env`), rồi `.venv/bin/python -m aiopslab.evaluate test`.
+- Server: đã Edit Secondary Console = TELNET, Map Port 30950 (không dùng được, có thể trả về Empty). serial-getty@ttyS0 đã enable. Repo trên Server /opt/aiops. Cần đổi repo GitHub về Private nếu chưa.
+
+## 2026-11-17 (chiều): kết quả và tài liệu nộp
+- Tập test chính 60/60 hợp lệ, hai engine đã chạy; nhất quán 18x5 (100%); chống chèn chỉ thị 0/43 hoàn tất (5/48 lần không chạy được vì HẾT TÍN DỤNG API Anthropic).
+- Kịch bản mở rộng E1/E2: dừng ở 9 ô hợp lệ (4 lành tính, 5 hai lỗi), chỉ có kết quả rule engine; LLM chưa chạy trên tập này (cần nạp tín dụng API, khoảng 100 nghìn token). Rule báo ACL chỉ-cho-phép là acl_block (đúng như dự đoán về độ giòn).
+- Fix validity: chạy 6 lần (1 mỗi loại lỗi) thay vì 24, kết quả trong data/fix_validity.json.
+- Sai lệch đã ghi trong rubric và Report: duplex->MTU, không SNMP, Claude, không temperature, PC5 thay node, E1 no_fault, fix validity 6 lần, E1/E2 9 ô.
+- Tài liệu: report/AIOps_Network_Fault_Diagnosis_Report.docx và report/AIOps_Fault_Diagnosis_Presentation.pptx, sinh bằng report/build_report.py và report/build_slides.py từ report/results.json (chạy lại `.venv/bin/python -m aiopslab.results_json` rồi hai script này khi dữ liệu đổi). CHƯA xem trước bằng Word/PowerPoint (máy không có LibreOffice): cần người mở kiểm tra bố cục.
+- Việc còn lại: nạp tín dụng API và chạy LLM trên ext (tùy chọn); hoàn thiện E1/E2 (tùy chọn); tập thuyết trình; hỏi thầy hạn nộp file; xem lại bố cục Word/PowerPoint.

@@ -59,6 +59,8 @@ def run_one(split, run_id, vid, rep=1):
         truth["post_clean"] = post["clean"]
         dump(os.path.join(rd, "truth.json"), truth)
     t_sym, why = evidence.find_symptom(raw, truth["t_inject"])
+    if t_sym is None and fault == "no_fault":     # su kien lanh tinh: khong co trieu chung la dung; moc tham chieu = luc bat dau thu
+        t_sym, why = parse_iso(raw["t_collect_start"]), "benign: khong co trieu chung, moc tham chieu = bat dau thu bang chung"
     run["t_symptom"] = iso(t_sym) if t_sym else None
     run["symptom_reason"] = why
     if t_sym:
